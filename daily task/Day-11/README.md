@@ -20,7 +20,7 @@ Day-11/prompt-review-drill/
 │   └── student-service-review.md              # 6 diagnosed defects, reproductions, and fixes
 ├── src/
 │   └── com/
-│       └── technova/
+│       └── insurance/
 │           └── promptreview/
 │               ├── model/
 │               │   └── Student.java          # Production-grade immutable domain model
@@ -30,7 +30,7 @@ Day-11/prompt-review-drill/
 │                   └── StudentApplication.java # Console runner demonstrating all guards and flows
 └── test/
     └── com/
-        └── technova/
+        └── insurance/
             └── promptreview/
                 └── StudentServiceTest.java   # 13 comprehensive JUnit 5 unit tests
 ```
@@ -66,7 +66,7 @@ run.bat --test
 | **Encapsulation** | Public / mutable fields without bounds | Strictly `private final` fields, immutable |
 | **Input Validation** | None (accepts negative ID, blank name, invalid marks) | Fail-fast constructor rejecting invalid ranges |
 | **Identity Contract** | Inherited `Object.equals()` (reference `==`) | `equals()` & `hashCode()` on natural key `studentId` |
-| **PII & Diagnostics** | Indiscriminately prints raw email in `toString()` | Implements email masking (`a***@technova.com`) |
+| **PII & Diagnostics** | Indiscriminately prints raw email in `toString()` | Implements email masking (`a***@insurance.com`) |
 | **Deduplication** | Fails deduplication in `Set` / `Map` | Guarantees set deduplication and map consistency |
 
 *Detailed analysis available in [`evidence/student-pojo-comparison.md`](./evidence/student-pojo-comparison.md).*
@@ -94,8 +94,8 @@ Executed via Maven 3.9.11 on Temurin-21 JDK:
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
-Running com.technova.promptreview.StudentServiceTest
-Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.technova.promptreview.StudentServiceTest
+Running com.insurance.promptreview.StudentServiceTest
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.insurance.promptreview.StudentServiceTest
 
 Results:
 Tests run: 13, Failures: 0, Errors: 0, Skipped: 0

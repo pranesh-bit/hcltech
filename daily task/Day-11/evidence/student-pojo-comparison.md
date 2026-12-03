@@ -9,7 +9,7 @@
 > *"Act as a senior Java developer. Write a production-grade Student domain model class in Java 17/21 adhering strictly to clean code, OOP encapsulation, and domain validation standards without third-party frameworks.*
 >
 > *Technical Acceptance Criteria:*
-> *1. Package: com.technova.promptreview.model*
+> *1. Package: com.insurance.promptreview.model*
 > *2. Fields: private final int studentId (> 0), private final String name (non-null, non-blank), private final String email (valid RFC format), private final double marks (0.0 to 100.0).*
 > *3. Immutability & Constructors: Canonical constructor with fail-fast validation, final fields, read-only getters, no setters.*
 > *4. Object Identity Contract: equals() and hashCode() based exclusively on studentId.*

@@ -11,7 +11,7 @@ echo   Target: %MODE%
 echo ================================================================================
 
 if not exist out mkdir out
-javac -d out src\com\technova\productfilter\model\*.java src\com\technova\productfilter\util\*.java src\com\technova\productfilter\service\*.java src\com\technova\productfilter\app\*.java
+javac -d out src\com\insurance\productfilter\model\*.java src\com\insurance\productfilter\util\*.java src\com\insurance\productfilter\service\*.java src\com\insurance\productfilter\app\*.java
 if %ERRORLEVEL% neq 0 (
     echo [ERROR] Direct javac compilation failed!
     exit /b %ERRORLEVEL%
@@ -21,7 +21,7 @@ if "%MODE%"=="--test" (
     echo Running Maven Unit Tests...
     call mvn test
 ) else (
-    java -cp out com.technova.productfilter.app.ProductFilterApplication
+    java -cp out com.insurance.productfilter.app.ProductFilterApplication
 )
 
 echo.

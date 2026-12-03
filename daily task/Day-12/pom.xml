@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.technova</groupId>
-    <artifactId>resource-booking-a1</artifactId>
+    <groupId>com.insurance</groupId>
+    <artifactId>insurance-claims-a1</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>Day 12 :: A1 Core Java Practical (TechNova Resource &amp; Meeting Room Booking System)</name>
-    <description>Plain Core Java in-memory implementation of BookMg 2 core flows: Resource Booking with Interval Conflict Detection and Restricted Resource Approval Queue. Conforms to A1 Core Java Rubric (OOP, Inheritance, Exceptions, List/Set/Map/Queue, Generics).</description>
+    <name>Day 12 :: A1 Core Java Practical (Insurance Policy &amp; Claims Management System)</name>
+    <description>Plain Core Java in-memory implementation of the Insurance Policy &amp; Claims Management System core workflows: Quote &amp; Policy Issuance and Claim Validation, PriorityQueue Officer Review, and Settlement. Conforms to A1 Core Java Rubric.</description>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -50,7 +50,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.3.0</version>
                 <configuration>
-                    <mainClass>com.technova.booking.app.BookingApplication</mainClass>
+                    <mainClass>com.insurance.claims.app.InsuranceApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>

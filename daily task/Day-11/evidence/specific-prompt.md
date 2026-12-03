@@ -6,7 +6,7 @@
 Act as a senior Java developer. Write a production-grade Student domain model class in Java 17/21 adhering strictly to clean code, OOP encapsulation, and domain validation standards without third-party frameworks.
 
 Technical Acceptance Criteria:
-1. Package: com.technova.promptreview.model
+1. Package: com.insurance.promptreview.model
 2. Fields:
    - private final int studentId: Unique identifier. Must be strictly positive (> 0).
    - private final String name: Full student name. Must not be null or blank (trim length > 0).
@@ -29,7 +29,7 @@ Technical Acceptance Criteria:
 
 ## 2. Generated Improved Code (`Student.java`)
 
-See the production implementation at [`Student.java`](file:///d:/projects/Daily-Tasks---HCL/Day-11/prompt-review-drill/src/com/technova/promptreview/model/Student.java).
+See the production implementation at [`Student.java`](../src/com/insurance/promptreview/model/Student.java).
 
 Key design features:
 - **Immutable Domain Model**: `final` fields prevent race conditions and unintended mutations when stored in collections.

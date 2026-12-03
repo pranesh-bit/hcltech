@@ -20,7 +20,7 @@ Day-13/product-filter-engine/
 ├── .gitignore                                # Build artifact ignores (out/, target/)
 ├── src/
 │   └── com/
-│       └── technova/
+│       └── insurance/
 │           └── productfilter/
 │               ├── model/
 │               │   └── Product.java          # Immutable domain entity with BigDecimal price
@@ -32,7 +32,7 @@ Day-13/product-filter-engine/
 │                   └── ProductFilterApplication.java # 9-step demonstration application
 └── test/
     └── com/
-        └── technova/
+        └── insurance/
             └── productfilter/
                 └── ProductFilterTest.java    # 11 comprehensive JUnit 5 unit tests
 ```
@@ -108,7 +108,7 @@ Every lambda expression in the codebase was inspected against JLS §15.13 rules.
 |---|---|
 | `product -> product.getPrice().compareTo(min) >= 0` | Captures external parameter `min`, performs method call on nested property `getPrice()`, and evaluates binary comparison operator `>= 0`. Cannot be represented by a single method reference. |
 | `product -> product.getCategory().equalsIgnoreCase(trimmed)` | Captures external parameter `trimmed` and evaluates a two-argument comparison across nested method calls. |
-| `name -> "[TECHNOVA VERIFIED] " + name` | String concatenation with literal prefix; no preexisting standard method matches this logic. |
+| `name -> "[INSURANCE VERIFIED] " + name` | String concatenation with literal prefix; no preexisting standard method matches this logic. |
 | `label -> label + " (SKU-" + Math.abs(label.hashCode() % 1000) + ")"` | Complex mathematical expression computing a hash-based SKU suffix. |
 
 ---
@@ -169,8 +169,8 @@ Supplier generated 10 default products on demand.
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
-Running com.technova.productfilter.ProductFilterTest
-Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in com.technova.productfilter.ProductFilterTest
+Running com.insurance.productfilter.ProductFilterTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in com.insurance.productfilter.ProductFilterTest
 
 Results:
 Tests run: 11, Failures: 0, Errors: 0, Skipped: 0

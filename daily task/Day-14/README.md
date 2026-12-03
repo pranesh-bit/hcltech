@@ -21,7 +21,7 @@ Day-14/sales-analytics/
 ├── .gitignore                                     # Ignores target/ and out/
 ├── src/
 │   └── com/
-│       └── technova/
+│       └── insurance/
 │           └── salesanalytics/
 │               ├── model/
 │               │   ├── Order.java                 # Immutable order entity with strict validation
@@ -34,7 +34,7 @@ Day-14/sales-analytics/
 │                   └── SalesAnalyticsApplication.java # Formatted console report runner
 └── test/
     └── com/
-        └── technova/
+        └── insurance/
             └── salesanalytics/
                 └── SalesAnalyticsTest.java        # 8 JUnit 5 tests covering all metrics & edge cases
 ```

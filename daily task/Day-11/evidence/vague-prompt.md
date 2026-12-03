@@ -14,7 +14,7 @@ Create a Student class in Java.
 ## 3. Generated Baseline Code
 
 ```java
-package com.technova.promptreview.baseline;
+package com.insurance.promptreview.baseline;
 
 public class Student {
     public int id;

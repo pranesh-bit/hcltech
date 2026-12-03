@@ -19,7 +19,7 @@ Day-15/subscription-calculator/
 ├── .gitignore                                           # Ignores target/ and out/
 ├── src/
 │   └── com/
-│       └── technova/
+│       └── insurance/
 │           └── subscription/
 │               ├── exception/
 │               │   └── SubscriptionNotFoundException.java # Custom RuntimeException with lookupKey
@@ -36,7 +36,7 @@ Day-15/subscription-calculator/
 │                   └── SubscriptionCalculatorApplication.java # Formatted console demo
 └── test/
     └── com/
-        └── technova/
+        └── insurance/
             └── subscription/
                 └── SubscriptionCalculatorTest.java      # 8 JUnit 5 tests covering dates, zones & Optional
 ```
