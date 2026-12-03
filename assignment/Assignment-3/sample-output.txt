@@ -1,0 +1,25 @@
+=== Assignment 3: Student Record Application ===
+Total Students Registered: 6
+
+All Student Records & Academic Standing:
+ID: 101 | Name: Aarav Sharma   | Dept: CSE | Marks:  92 | Standing: DISTINCTION
+ID: 102 | Name: Diya Nair      | Dept: ECE | Marks:  76 | Standing: MERIT
+ID: 103 | Name: Rohan Verma    | Dept: CSE | Marks:  58 | Standing: PASS
+ID: 104 | Name: Sneha Iyer     | Dept: IT  | Marks:  42 | Standing: FAIL
+ID: 105 | Name: Karthik Reddy  | Dept: ECE | Marks:  88 | Standing: DISTINCTION
+ID: 106 | Name: Meera Joshi    | Dept: IT  | Marks:  64 | Standing: PASS
+
+Feature Branch Demo - Lookup ID 102:
+Found: Student{id=102, name='Diya Nair', department='ECE', marks=76}
+
+Feature Branch Demo - CSE Department Filter:
+Student{id=101, name='Aarav Sharma', department='CSE', marks=92}
+Student{id=103, name='Rohan Verma', department='CSE', marks=58}
+
+Feature Branch Demo - Update Marks for ID 106 (64 -> 72):
+Updated: Student{id=106, name='Meera Joshi', department='IT', marks=72} | New Standing: MERIT
+
+--- Maven Test Summary ---
+Running assignment3.Assignment3Test
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in assignment3.Assignment3Test
+[INFO] BUILD SUCCESS
