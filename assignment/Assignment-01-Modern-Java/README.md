@@ -1,6 +1,6 @@
 # Assignment 1 — Modern Java (8–21): Student Management
 
-**Author:** Hari Krishnan  
+**Author:** Praneshraj S 
 **Program:** HCL Core Java Training  
 **Folder:** `Assignments/Assignment-01-Modern-Java`  
 **Java Version:** Java 21
