@@ -1,0 +1,25 @@
+# Maven build output
+target/
+
+# Compiled Java classes & archives
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs & JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDEs & Editors
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS metadata
+.DS_Store
+Thumbs.db
