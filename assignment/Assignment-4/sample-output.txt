@@ -1,0 +1,27 @@
+=== Assignment 4: Maven, External Dependency & Debugging ===
+
+1. Commons Lang3 Sanitization:
+   Normalized Customer : Pranesh Raj Srikanth
+   Abbreviated Summary : Cashless hospitalization claim for emer...
+
+2. Breakpoint Defect Comparison (Base=12500.00, Discount=15%):
+   Defective (int division 15 / 100) : INR 12500.00
+   Fixed (float division 15 / 100.0) : INR 10625.00
+
+3. Reproduced Stack Trace Inspection:
+java.lang.NumberFormatException: For input string: "INR 12,500"
+	at java.base/jdk.internal.math.FloatingDecimal.check(FloatingDecimal.java:1751)
+	at java.base/jdk.internal.math.FloatingDecimal.scanSymbolic(FloatingDecimal.java:1724)
+	at java.base/jdk.internal.math.FloatingDecimal.readJavaFormatString(FloatingDecimal.java:1335)
+	at java.base/jdk.internal.math.FloatingDecimal.parseDouble(FloatingDecimal.java:61)
+	at java.base/java.lang.Double.parseDouble(Double.java:993)
+	at assignment4.PremiumInputParser.convertToDouble(PremiumInputParser.java:25)
+	at assignment4.PremiumInputParser.parsePremiumAmount(PremiumInputParser.java:13)
+	at assignment4.Assignment4App.main(Assignment4App.java:37)
+
+--- Maven Phase Verification (compile / test / package) ---
+Running assignment4.Assignment4Test
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.107 s -- in assignment4.Assignment4Test
+[INFO] BUILD SUCCESS
+Building jar: target/assignment-4-maven-debugging-1.0.0.jar
+Copying commons-lang3-3.18.0.jar to target/lib/commons-lang3-3.18.0.jar
