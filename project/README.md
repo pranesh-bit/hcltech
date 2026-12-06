@@ -52,22 +52,56 @@ The platform is designed around a modular monolithic architecture with clean sep
 
 ---
 
-## 🗓️ 8-Day Training Roadmap
+## 🗓️ 18-Day Training Roadmap & Project Integration
 
-| Day | Core Topics | Daily Hands-on Task | Project Focus Area |
+| Day | Core Topics | Daily Hands-on Task | Project Integration |
 | :---: | :--- | :--- | :--- |
 | **Day 1** | Java Platform Basics (JDK, JRE, JVM) & Agile/Scrum | `PlatformInfo.java` | 8 User Stories, Story Points (44 SP), and DoD in [BACKLOG_USER_STORIES.md](docs/BACKLOG_USER_STORIES.md). |
 | **Day 2** | Language Fundamentals & Git Essentials | `MonthlyUsageAnalyser.java` | `.gitignore`, project architecture, and `InsuranceConstants.java` business rules with 2D sample data arrays. |
-| **Day 3** | Control Flow & Apache Maven Fundamentals | `AtmSimulator.java` | Multi-module ready `pom.xml`, Java 21 build setup, dev/prod profiles, and console menu architecture. |
-| **Day 4** | OOP Concepts, Encapsulation, IDE & Debugging | `BankAccount.java` | Encapsulated domain model classes (`Policyholder`, `InsuranceProduct`, `Policy`, `InsuranceClaim`). |
-| **Day 5** | Inheritance, Polymorphism & Git Collaboration | `PaymentSystem.java` | `BaseEntity`, User role hierarchy (`Admin`, `Agent`, `ClaimsOfficer`, `Policyholder`), Strategy pattern for premiums. |
-| **Day 6** | Exception Handling & AI-Assisted Debugging | `OrderProcessor.java` | Custom domain exception package (`CoverageLimitExceededException`, `InvalidClaimStatusTransitionException`). |
-| **Day 7** | Collections Framework (Part 1 - List, Set, Queue) | `LibraryWaitlist.java` | In-memory data structures (`List`, `Set`, `Queue`), and implementations of FR1, FR2, and FR3. |
-| **Day 8** | Collections Framework (Part 2 - Map Interface & Analytics) | `TransactionFrequencyAnalyzer.java` | Map-based indexing (`Map<String, Policy>`, `Map<String, InsuranceClaim>`), state machine, and FR8 analytics reporting. |
+| **Day 3** | Control Flow & Apache Maven Fundamentals | `AtmSimulator.java` | Java 21 `pom.xml`, dev/prod profiles, `exec-maven-plugin`, and console application runner. |
+| **Day 4** | OOP Concepts, Encapsulation, IDE & Debugging | `BankAccount.java` | Encapsulated domain models (`Policyholder`, `InsuranceProduct`, `Policy`, `InsuranceClaim`). |
+| **Day 5** | Inheritance, Polymorphism & Git Collaboration | `PaymentSystem.java` | `BaseEntity`, User role hierarchy (`Admin`, `Agent`, `ClaimsOfficer`, `Policyholder`), `InsurableProduct` & category subclasses. |
+| **Day 6** | Exception Handling & AI-Assisted Debugging | `OrderProcessor.java` | Custom `com.insurance.exception` package (`CoverageLimitExceededException`, `InvalidClaimStatusTransitionException`, etc.). |
+| **Day 7** | Collections Framework (Part 1 - List, Set, Queue) | `LibraryWaitlist.java` | `Set` uniqueness locks, `PriorityQueue<InsuranceClaim>` officer queue, and FR1–FR4 `PolicyIssuanceService`. |
+| **Day 8** | Collections Framework (Part 2 - Map Interface & Analytics) | `TransactionFrequencyAnalyzer.java` | `LinkedHashMap` repositories, `TreeMap` chronological policy timeline, 9-state `ClaimStatus` machine, FR5–FR8 services. |
+| **Day 9** | Generics, Bounded Wildcards & Repository Pattern | `InMemoryRepository.java` | Generic `Repository<T extends BaseEntity>` and `InMemoryRepository<T>` with PECS wildcards. |
+| **Day 10** | JVM Memory, `StringBuilder` & Resource Safety | `HeapMemoryDemo.java` | Defensive memory hygiene, safe resource handling, and value equality across models & services. |
+| **Day 11** | Prompt Engineering & Service Hardening | `StudentService.java` | Unmodifiable collection snapshots, `Objects.requireNonNull` preconditions, duplicate guards, PII email masking. |
+| **Day 12** | A1 Core Java Practical (Insurance Claims & Policies) | `PolicyIssuanceService.java` & `ClaimProcessingService.java` | Full end-to-end Quote → Policy → Installment → Claim → Assessment → Settlement lifecycle. |
+| **Day 13** | Functional Interfaces & Method References | `ProductFilterService.java` | `ProductCatalogFilterService` with composable `Predicate`s, `Function.andThen` pipelines, `Consumer`, `Supplier`. |
+| **Day 14** | Java Streams, Collectors & Parallel Benchmark | `SalesAnalyticsService.java` | `InsuranceAnalyticsService` for FR8 KPIs (`groupingBy`, `partitioningBy`, `averagingDouble`, `joining`, claims ratio, parallel actuarial scoring). |
+| **Day 15** | `java.time` & Null-Safe `Optional` Lookups | `SubscriptionCalculator.java` | `PolicyTermCalculatorService` for IST/UTC conversions, renewal grace windows, and `Optional` lookups (`orElseThrow`). |
+| **Day 16** | Concurrency (`Callable`, `Future`, `CompletableFuture`) | `InsuranceAsyncWorkflowService.java` | `InsuranceAsyncWorkflowService` using `thenCombine` for parallel claim eligibility and `allOf` + `exceptionally` for bulk notifications. |
+| **Day 17** | Java 9–21 Modern APIs (Records, Sealed, Switch, Text Blocks) | `ModernJavaLab.java` | `PolicySummaryRecord`, sealed `ClaimWorkflowState`, exhaustive pattern-matching `switch`, text-block notifications, immutable factory collections. |
+| **Day 18** | Relational Database Modeling (1NF–3NF & ER Diagrams) | `insurance_schema_3nf.sql` | Normalized 3NF MySQL DDL in [sql/insurance_schema_3nf.sql](sql/insurance_schema_3nf.sql) and [docs/ER_DIAGRAM.md](docs/ER_DIAGRAM.md). |
 
 ---
 
-## 🚀 Daily Task Execution
+## 🚀 Build, Test & Execution
+
+### Project Commands (Maven, Java 21+)
+```powershell
+cd project
+mvn test        # Run all 15 automated JUnit 5 tests
+mvn exec:java   # Run integrated console platform demonstration
+```
+
+### Observed Test Results
+```text
+Running com.insurance.ClaimProcessingServiceTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+Running com.insurance.FilterAnalyticsAndModernJavaTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+Running com.insurance.PolicyIssuanceServiceTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+
+Results:
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+```
+
+---
+
+## 📂 Daily Task Execution (Standalone Labs)
 
 Each daily hands-on task can be independently compiled and run from its respective directory:
 
