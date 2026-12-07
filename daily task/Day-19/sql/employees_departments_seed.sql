@@ -1,0 +1,41 @@
+-- Day 19 Daily Task: Seed Data (6 Departments + 30 Employees)
+
+INSERT INTO departments (dept_id, dept_code, dept_name, location, annual_budget) VALUES
+(10, 'ENG', 'Engineering', 'Bengaluru', 15000000.00),
+(20, 'FIN', 'Finance', 'Mumbai', 8000000.00),
+(30, 'HR', 'Human Resources', 'Chennai', 4500000.00),
+(40, 'CLM', 'Claims Operations', 'Hyderabad', 9500000.00),
+(50, 'UND', 'Underwriting', 'Pune', 7200000.00),
+(60, 'SAL', 'Sales & Distribution', 'Delhi NCR', 11000000.00);
+
+INSERT INTO employees (emp_id, emp_code, full_name, email, dept_id, job_title, salary, bonus, hire_date, active) VALUES
+(101, 'EMP-101', 'Aarav Sharma', 'aarav.sharma@company.com', 10, 'Senior Software Engineer', 125000.00, 15000.00, '2022-03-15', TRUE),
+(102, 'EMP-102', 'Ananya Iyer', 'ananya.iyer@company.com', 10, 'Tech Lead', 165000.00, 25000.00, '2020-07-01', TRUE),
+(103, 'EMP-103', 'Arjun Mehta', 'arjun.mehta@company.com', 40, 'Senior Claims Officer', 98000.00, 10000.00, '2021-11-10', TRUE),
+(104, 'EMP-104', 'Aditi Rao', 'aditi.rao@company.com', 50, 'Lead Underwriter', 118000.00, 12000.00, '2021-01-20', TRUE),
+(105, 'EMP-105', 'Bhavya Nair', 'bhavya.nair@company.com', 20, 'Financial Analyst', 82000.00, 8000.00, '2023-02-14', TRUE),
+(106, 'EMP-106', 'Chirag Patel', 'chirag.patel@company.com', 60, 'Regional Sales Manager', 112000.00, 18000.00, '2020-09-05', TRUE),
+(107, 'EMP-107', 'Divya Menon', 'divya.menon@company.com', 30, 'HR Business Partner', 76000.00, NULL, '2023-06-01', TRUE),
+(108, 'EMP-108', 'Eshan Verma', 'eshan.verma@company.com', 10, 'Backend Developer', 92000.00, 7500.00, '2023-08-21', TRUE),
+(109, 'EMP-109', 'Farhan Khan', NULL, 40, 'Claims Investigator', 68000.00, NULL, '2024-01-10', TRUE),
+(110, 'EMP-110', 'Gauri Deshmukh', 'gauri.d@company.com', 50, 'Actuarial Analyst', 105000.00, 11000.00, '2022-05-18', TRUE),
+(111, 'EMP-111', 'Harsh Vardhan', 'harsh.v@company.com', 10, 'DevOps Engineer', 115000.00, 12500.00, '2021-12-01', TRUE),
+(112, 'EMP-112', 'Ishita Bose', 'ishita.bose@company.com', 20, 'Accounts Controller', 94000.00, 9000.00, '2022-04-12', TRUE),
+(113, 'EMP-113', 'Jayant Kulkarni', 'jayant.k@company.com', 60, 'Insurance Advisor', 58000.00, 6000.00, '2024-03-01', TRUE),
+(114, 'EMP-114', 'Kavya Reddy', 'kavya.reddy@company.com', 40, 'Claims Manager', 132000.00, 16000.00, '2019-10-15', TRUE),
+(115, 'EMP-115', 'Lakshmi Krishnan', 'lakshmi.k@company.com', 30, 'Talent Acquisition Lead', 85000.00, 5000.00, '2022-08-08', TRUE),
+(116, 'EMP-116', 'Manish Tiwari', NULL, 10, 'QA Automation Engineer', 78000.00, NULL, '2024-05-13', TRUE),
+(117, 'EMP-117', 'Neha Kapoor', 'neha.kapoor@company.com', 50, 'Underwriting Associate', 64000.00, 4000.00, '2024-02-19', TRUE),
+(118, 'EMP-118', 'Omkar Joshi', 'omkar.joshi@company.com', 60, 'Enterprise Account Exec', 102000.00, 14000.00, '2021-06-25', TRUE),
+(119, 'EMP-119', 'Pooja Malhotra', 'pooja.m@company.com', 20, 'Tax Specialist', 89000.00, NULL, '2022-09-30', FALSE),
+(120, 'EMP-120', 'Qasim Ali', 'qasim.ali@company.com', 40, 'Motor Claims Assessor', 74000.00, 5500.00, '2023-04-17', TRUE),
+(121, 'EMP-121', 'Rohan Saxena', 'rohan.saxena@company.com', 10, 'Principal Architect', 195000.00, 30000.00, '2018-11-05', TRUE),
+(122, 'EMP-122', 'Sneha Gupta', 'sneha.gupta@company.com', 30, 'Payroll Specialist', 62000.00, 3000.00, '2024-07-01', TRUE),
+(123, 'EMP-123', 'Tarun Bhatia', 'tarun.bhatia@company.com', 60, 'Channel Partner Lead', 96000.00, 12000.00, '2022-01-11', TRUE),
+(124, 'EMP-124', 'Uma Shankar', 'uma.shankar@company.com', 50, 'Senior Risk Analyst', 110000.00, 10000.00, '2021-08-19', TRUE),
+(125, 'EMP-125', 'Vikram Choudhary', 'vikram.c@company.com', 10, 'Cloud Security Engineer', 142000.00, 18000.00, '2020-04-22', TRUE),
+(126, 'EMP-126', 'Waseem Akram', NULL, 60, 'Field Sales Associate', 48000.00, NULL, '2025-01-06', TRUE),
+(127, 'EMP-127', 'Yamini Pillai', 'yamini.pillai@company.com', 40, 'Health Claims Officer', 84000.00, 7000.00, '2023-01-09', TRUE),
+(128, 'EMP-128', 'Zoya Mirza', 'zoya.mirza@company.com', 20, 'Audit Officer', 91000.00, 8500.00, '2022-10-14', TRUE),
+(129, 'EMP-129', 'Akash Banerjee', 'akash.b@company.com', 10, 'Full Stack Developer', 108000.00, 9500.00, '2022-07-25', FALSE),
+(130, 'EMP-130', 'Abhishek Das', 'abhishek.das@company.com', 40, 'Claims Fraud Analyst', 99000.00, 11000.00, '2021-05-03', TRUE);
