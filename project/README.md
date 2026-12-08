@@ -52,7 +52,7 @@ The platform is designed around a modular monolithic architecture with clean sep
 
 ---
 
-## 🗓️ 18-Day Training Roadmap & Project Integration
+## 🗓️ 20-Day Training Roadmap & Project Integration
 
 | Day | Core Topics | Daily Hands-on Task | Project Integration |
 | :---: | :--- | :--- | :--- |
@@ -74,6 +74,8 @@ The platform is designed around a modular monolithic architecture with clean sep
 | **Day 16** | Concurrency (`Callable`, `Future`, `CompletableFuture`) | `InsuranceAsyncWorkflowService.java` | `InsuranceAsyncWorkflowService` using `thenCombine` for parallel claim eligibility and `allOf` + `exceptionally` for bulk notifications. |
 | **Day 17** | Java 9–21 Modern APIs (Records, Sealed, Switch, Text Blocks) | `ModernJavaLab.java` | `PolicySummaryRecord`, sealed `ClaimWorkflowState`, exhaustive pattern-matching `switch`, text-block notifications, immutable factory collections. |
 | **Day 18** | Relational Database Modeling (1NF–3NF & ER Diagrams) | `insurance_schema_3nf.sql` | Normalized 3NF MySQL DDL in [sql/insurance_schema_3nf.sql](sql/insurance_schema_3nf.sql) and [docs/ER_DIAGRAM.md](docs/ER_DIAGRAM.md). |
+| **Day 19** | SQL CRUD Operations (`CREATE`, `INSERT`, `UPDATE`, `DELETE`, `SELECT`) | `employees_departments_schema.sql` & `queries.sql` | Complete 10-table [sql/schema.sql](sql/schema.sql), [sql/seed.sql](sql/seed.sql) (≥ 20 rows per main table), and [sql/queries.sql](sql/queries.sql). |
+| **Day 20** | SQL Joins & Aggregations (`JOIN`, `UNION`, `GROUP BY`, `HAVING`) | `ecommerce_schema.sql` & `joins.sql` | 5 FR-aligned business reports with `JOIN` + `GROUP BY`/`HAVING` in [sql/reports.sql](sql/reports.sql) verified against duplicate-row inflation. |
 
 ---
 
@@ -82,7 +84,7 @@ The platform is designed around a modular monolithic architecture with clean sep
 ### Project Commands (Maven, Java 21+)
 ```powershell
 cd project
-mvn test        # Run all 15 automated JUnit 5 tests
+mvn test        # Run all 16 automated JUnit 5 tests (Core Java + SQL schema/reports)
 mvn exec:java   # Run integrated console platform demonstration
 ```
 
@@ -94,9 +96,11 @@ Running com.insurance.FilterAnalyticsAndModernJavaTest
 Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
 Running com.insurance.PolicyIssuanceServiceTest
 Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+Running com.insurance.SqlSchemaAndReportsTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 Results:
-Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 ```
 
 ---

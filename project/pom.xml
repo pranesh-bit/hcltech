@@ -20,9 +20,17 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.jupiter.version>5.10.2</junit.jupiter.version>
         <mockito.version>5.11.0</mockito.version>
+        <h2.version>2.4.240</h2.version>
     </properties>
 
     <dependencies>
+        <!-- H2 In-Memory DB (MySQL Compatibility Mode) for SQL Script Verification -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+            <scope>test</scope>
+        </dependency>
         <!-- JUnit 5 Jupiter for Automated Unit & Integration Testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
