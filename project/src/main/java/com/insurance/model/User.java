@@ -31,10 +31,29 @@ public abstract class User extends BaseEntity {
 
     public String getRole() { return role; }
 
+    public UserRole getUserRole() {
+        return UserRole.valueOf(role);
+    }
+
+    /**
+     * Masks email address for PII-safe logging (Day 11 defensive practice).
+     */
+    public String getMaskedEmail() {
+        if (email == null || !email.contains("@")) {
+            return "***";
+        }
+        int atIndex = email.indexOf('@');
+        if (atIndex <= 1) {
+            return "***" + email.substring(atIndex);
+        }
+        return email.charAt(0) + "***" + email.substring(atIndex);
+    }
+
     public abstract String getRoleDescription();
 
     @Override
     public String toString() {
-        return String.format("%s [ID=%s, Name='%s', Role=%s]", getClass().getSimpleName(), id, name, role);
+        return String.format("%s [ID=%s, Name='%s', Email='%s', Role=%s]",
+                getClass().getSimpleName(), id, name, getMaskedEmail(), role);
     }
 }

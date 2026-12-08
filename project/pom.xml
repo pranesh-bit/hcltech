@@ -79,6 +79,16 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
+
+            <!-- Maven Exec Plugin for running the Console Demo Application -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <mainClass>com.insurance.app.InsuranceSystemApplication</mainClass>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
