@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
-         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
 
     <groupId>com.insurance</groupId>
     <artifactId>insurance-policy-claims-system</artifactId>
@@ -11,68 +18,74 @@
     <packaging>jar</packaging>
 
     <name>Insurance Policy and Claims Management System</name>
-    <description>Enterprise Java Full Stack Insurance Management Platform</description>
+    <description>Modules 1-6 Enterprise Java &amp; Spring Boot REST API Platform (JFS-22)</description>
 
     <properties>
         <java.version>21</java.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <junit.jupiter.version>5.10.2</junit.jupiter.version>
-        <mockito.version>5.11.0</mockito.version>
-        <h2.version>2.4.240</h2.version>
+        <springdoc.version>2.6.0</springdoc.version>
     </properties>
 
     <dependencies>
-        <!-- H2 In-Memory DB (MySQL Compatibility Mode) for SQL Script Verification -->
+        <!-- Module 6: Spring Boot Web (REST Controllers, Jackson, Embedded Tomcat) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Module 6: Spring Data JPA & Hibernate -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Module 6: Jakarta Bean Validation (@Valid, Constraints) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Module 6: OpenAPI 3.0 / Swagger UI -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- Content Negotiation XML Support (Module 6) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
+        </dependency>
+
+        <!-- In-Memory H2 DB (MySQL Compatibility Mode) for dev & tests -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <version>${h2.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <!-- JUnit 5 Jupiter for Automated Unit & Integration Testing -->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>${junit.jupiter.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>${junit.jupiter.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-params</artifactId>
-            <version>${junit.jupiter.version}</version>
-            <scope>test</scope>
+            <scope>runtime</scope>
         </dependency>
 
-        <!-- Mockito Core for Service Mocking -->
+        <!-- MySQL Driver for prod profile -->
         <dependency>
-            <groupId>org.mockito</groupId>
-            <artifactId>mockito-core</artifactId>
-            <version>${mockito.version}</version>
-            <scope>test</scope>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
         </dependency>
+
+        <!-- Spring Boot Test (JUnit 5, Mockito, MockMvc) -->
         <dependency>
-            <groupId>org.mockito</groupId>
-            <artifactId>mockito-junit-jupiter</artifactId>
-            <version>${mockito.version}</version>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Maven Compiler Plugin targeting Java 21 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
                 <configuration>
                     <release>21</release>
                     <compilerArgs>
@@ -81,26 +94,17 @@
                 </configuration>
             </plugin>
 
-            <!-- Maven Surefire Plugin for running tests -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
-            </plugin>
-
-            <!-- Maven Exec Plugin for running the Console Demo Application -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.3.0</version>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.insurance.app.InsuranceSystemApplication</mainClass>
+                    <mainClass>com.insurance.InsurancePlatformApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
     </build>
 
-    <!-- Environment Specific Profiles (Day 03 Requirement) -->
+    <!-- Environment Specific Maven Profiles (Module 4) -->
     <profiles>
         <profile>
             <id>dev</id>
@@ -109,14 +113,12 @@
             </activation>
             <properties>
                 <app.environment>dev</app.environment>
-                <db.url>jdbc:mysql://localhost:3306/insurance_dev_db</db.url>
             </properties>
         </profile>
         <profile>
             <id>prod</id>
             <properties>
                 <app.environment>prod</app.environment>
-                <db.url>jdbc:mysql://production-cluster:3306/insurance_prod_db</db.url>
             </properties>
         </profile>
     </profiles>
