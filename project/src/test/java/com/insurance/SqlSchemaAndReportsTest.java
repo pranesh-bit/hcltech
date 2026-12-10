@@ -107,6 +107,28 @@ class SqlSchemaAndReportsTest {
 
             // Report 5: Claims grouped by status (5 statuses)
             assertEquals(5, countRows(conn, reports.get(4)));
+
+            // Module 5: Views, Indexes & Transactions
+            executeScript(conn, Path.of("sql/constraints_views_indexes.sql"));
+            try (Statement st = conn.createStatement();
+                 ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM vw_active_policy_coverage")) {
+                assertTrue(rs.next());
+                assertEquals(17, rs.getInt(1));
+            }
+
+            executeScript(conn, Path.of("sql/transactions.sql"));
+            // Scenario A settled CLM-2021 (60,000) and deducted from POL-HLT-1004 (820,000 -> 760,000)
+            try (Statement st = conn.createStatement();
+                 ResultSet rs = st.executeQuery("SELECT remaining_coverage FROM policies WHERE policy_number = 'POL-HLT-1004'")) {
+                assertTrue(rs.next());
+                assertEquals(760_000.00, rs.getDouble(1), 0.01);
+            }
+            // Scenario B rolled back deduction on POL-HLT-1001 -> stays 410,000.00
+            try (Statement st = conn.createStatement();
+                 ResultSet rs = st.executeQuery("SELECT remaining_coverage FROM policies WHERE policy_number = 'POL-HLT-1001'")) {
+                assertTrue(rs.next());
+                assertEquals(410_000.00, rs.getDouble(1), 0.01);
+            }
         }
     }
 
