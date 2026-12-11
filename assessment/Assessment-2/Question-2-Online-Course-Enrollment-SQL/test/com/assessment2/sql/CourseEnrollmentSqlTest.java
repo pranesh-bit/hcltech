@@ -50,12 +50,12 @@ class CourseEnrollmentSqlTest {
     }
 
     @Test
-    void allSqlTasksConstraintsViewsIndexesAndTransactionsWork() throws Exception {
+    void all8ModularSqlScriptsPassConstraintsViewsIndexesAndTransactions() throws Exception {
         try (Connection conn = openMysqlCompatDb()) {
-            executeAll(conn, parseStatements(Path.of("sql/schema.sql")));
-            executeAll(conn, parseStatements(Path.of("sql/seed.sql")));
+            executeAll(conn, parseStatements(Path.of("sql/create_tables.sql")));
+            executeAll(conn, parseStatements(Path.of("sql/insert_data.sql")));
 
-            // Verify minimum seed counts: >=10 students, >=5 courses, >=15 enrollments
+            // Verify minimum seed counts: >=10 students, >=5 courses, >=15 enrollments, >=15 payments
             assertTrue(queryScalarInt(conn, "SELECT COUNT(*) FROM Student") >= 10);
             assertTrue(queryScalarInt(conn, "SELECT COUNT(*) FROM Course") >= 5);
             assertTrue(queryScalarInt(conn, "SELECT COUNT(*) FROM Enrollment") >= 15);
@@ -67,60 +67,108 @@ class CourseEnrollmentSqlTest {
                         st.execute("INSERT INTO Course VALUES (999, 'Bad Fee', 'Test', -500.00)"));
                 assertThrows(SQLException.class, () ->
                         st.execute("INSERT INTO Student VALUES (999, 'Dup Email', 'CSE', 'aarav.sharma@college.edu', '2026-01-01')"));
+                assertThrows(SQLException.class, () ->
+                        st.execute("INSERT INTO Enrollment VALUES (9999, 1, 101, '2026-02-01', 'ACTIVE')"));
             }
 
-            List<String> queryStatements = parseStatements(Path.of("sql/queries.sql"));
+            // Task 3 & 4: basic_queries.sql
+            List<String> basic = parseStatements(Path.of("sql/basic_queries.sql"));
+            assertEquals(4, countRows(conn, basic.get(0))); // CSE students
+            assertEquals(4, countRows(conn, basic.get(1))); // Fees BETWEEN 5000 AND 20000
 
-            // Task 3: CSE students -> 4 (Aarav, Ananya, Eshan, Ishita)
-            assertEquals(4, countRows(conn, queryStatements.get(0)));
+            // Task 5 & 6: joins_and_subqueries.sql
+            List<String> joins = parseStatements(Path.of("sql/joins_and_subqueries.sql"));
+            assertEquals(6, countRows(conn, joins.get(0)));  // Multi-course students
+            assertEquals(18, countRows(conn, joins.get(1))); // All students including 2 unenrolled
 
-            // Task 4: Courses BETWEEN 5000 AND 20000 -> 4 courses (101, 102, 105, 106)
-            assertEquals(4, countRows(conn, queryStatements.get(1)));
-
-            // Task 5: Students in multiple courses -> 5 students (1, 2, 4, 7, 8, 10 -> 6 students)
-            assertEquals(6, countRows(conn, queryStatements.get(2)));
-
-            // Task 6: LEFT JOIN all students (16 enrolled rows + 2 unenrolled students = 18 rows)
-            assertEquals(18, countRows(conn, queryStatements.get(3)));
-
-            // Task 7: Course-wise enrollment report -> 6 courses
-            assertEquals(6, countRows(conn, queryStatements.get(4)));
-
-            // Task 8: Courses with > 3 enrollments -> 2 courses (101=5, 102=4)
-            assertEquals(2, countRows(conn, queryStatements.get(5)));
-
-            // Task 9: Total revenue from SUCCESS payments -> 160500.00
-            try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(queryStatements.get(6))) {
+            // Task 7, 8 & 9: aggregations.sql
+            List<String> aggs = parseStatements(Path.of("sql/aggregations.sql"));
+            assertEquals(6, countRows(conn, aggs.get(0))); // Course-wise counts
+            assertEquals(2, countRows(conn, aggs.get(1))); // Courses with > 3 enrollments (101, 102)
+            try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(aggs.get(2))) {
                 assertTrue(rs.next());
                 assertEquals(160_500.00, rs.getDouble(1), 0.01);
             }
 
-            // Task 10: Create VIEW and verify 16 rows
+            // Task 10 & 11: views_and_indexes.sql (ROW_NUMBER view deduplicates retry attempts -> 16 rows)
+            List<String> viewsIndexes = parseStatements(Path.of("sql/views_and_indexes.sql"));
             try (Statement st = conn.createStatement()) {
-                st.execute(queryStatements.get(7));
+                st.execute(viewsIndexes.get(0));
             }
-            assertEquals(16, countRows(conn, "SELECT * FROM vw_student_course_payment_summary"));
+            assertEquals(16, countRows(conn, viewsIndexes.get(1)));
+            try (Statement st = conn.createStatement()) {
+                st.execute(viewsIndexes.get(2)); // CREATE INDEX
+                st.execute(viewsIndexes.get(3)); // EXPLAIN
+            }
 
-            // Task 13: Enrolled but not completed payment -> 3 rows (1011 PENDING, 1014 FAILED, 1016 NULL)
-            assertEquals(3, countRows(conn, queryStatements.get(8)));
+            // Task 13: unpaid_enrollments.sql (1011 PENDING, 1014 FAILED, 1016 NOT_INITIATED -> 3 rows)
+            List<String> unpaid = parseStatements(Path.of("sql/unpaid_enrollments.sql"));
+            assertEquals(3, countRows(conn, unpaid.get(0)));
 
-            // Task 12: Execute COMMIT and ROLLBACK transaction blocks
-            executeAll(conn, queryStatements.subList(9, queryStatements.size()));
+            // Task 12: transactions.sql (COMMIT payment 5017 + ROLLBACK fee update on course 101)
+            executeAll(conn, parseStatements(Path.of("sql/transactions.sql")));
 
-            // After COMMIT of payment 5016 (24000.00), revenue = 184500.00 and incomplete payments = 2
-            try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(queryStatements.get(6))) {
+            try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(aggs.get(2))) {
                 assertTrue(rs.next());
                 assertEquals(184_500.00, rs.getDouble(1), 0.01);
             }
-            assertEquals(2, countRows(conn, queryStatements.get(8)));
-
-            // After ROLLBACK on Course 101, fee remains 15000.00
+            assertEquals(2, countRows(conn, unpaid.get(0)));
             try (Statement st = conn.createStatement();
                  ResultSet rs = st.executeQuery("SELECT course_fee FROM Course WHERE course_id = 101")) {
                 assertTrue(rs.next());
                 assertEquals(15_000.00, rs.getDouble(1), 0.01);
             }
         }
+
+        // Write real formatted query results to Query-Output.txt from a fresh execution
+        writeObservedQueryOutput();
+    }
+
+    private void writeObservedQueryOutput() throws Exception {
+        StringBuilder out = new StringBuilder();
+        try (Connection conn = openMysqlCompatDb()) {
+            executeAll(conn, parseStatements(Path.of("sql/create_tables.sql")));
+            executeAll(conn, parseStatements(Path.of("sql/insert_data.sql")));
+
+            appendQuery(conn, out, "Task 3: CSE Students (WHERE)", parseStatements(Path.of("sql/basic_queries.sql")).get(0));
+            appendQuery(conn, out, "Task 4: Courses Fee 5,000 - 20,000 (BETWEEN)", parseStatements(Path.of("sql/basic_queries.sql")).get(1));
+            appendQuery(conn, out, "Task 5: Students in Multiple Courses (INNER JOIN)", parseStatements(Path.of("sql/joins_and_subqueries.sql")).get(0));
+            appendQuery(conn, out, "Task 6: All Students Including Unenrolled (LEFT JOIN)", parseStatements(Path.of("sql/joins_and_subqueries.sql")).get(1));
+            appendQuery(conn, out, "Task 7: Course-Wise Enrollment Report (GROUP BY + COUNT)", parseStatements(Path.of("sql/aggregations.sql")).get(0));
+            appendQuery(conn, out, "Task 8: Courses > 3 Enrollments (HAVING)", parseStatements(Path.of("sql/aggregations.sql")).get(1));
+            appendQuery(conn, out, "Task 9: Total Successful Payment Revenue (SUM)", parseStatements(Path.of("sql/aggregations.sql")).get(2));
+
+            List<String> viewsIndexes = parseStatements(Path.of("sql/views_and_indexes.sql"));
+            try (Statement st = conn.createStatement()) {
+                st.execute(viewsIndexes.get(0));
+                st.execute(viewsIndexes.get(2));
+            }
+            appendQuery(conn, out, "Task 10: Student-Course-Payment View", viewsIndexes.get(1));
+            appendQuery(conn, out, "Task 11: EXPLAIN Indexed Student Enrollment Query", viewsIndexes.get(3));
+            appendQuery(conn, out, "Task 13: Enrolled Without Successful Payment", parseStatements(Path.of("sql/unpaid_enrollments.sql")).get(0));
+
+            executeAll(conn, parseStatements(Path.of("sql/transactions.sql")));
+            appendQuery(conn, out, "Task 12A: Committed Payment 5017", "SELECT payment_id, enrollment_id, amount, payment_status FROM Payment WHERE payment_id = 5017");
+            appendQuery(conn, out, "Task 12B: Course 101 After ROLLBACK", "SELECT course_id, course_name, course_fee FROM Course WHERE course_id = 101");
+        }
+        Files.writeString(Path.of("Query-Output.txt"), out.toString());
+    }
+
+    private void appendQuery(Connection conn, StringBuilder out, String title, String sql) throws SQLException {
+        out.append("=== ").append(title).append(" ===\n");
+        try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(sql)) {
+            ResultSetMetaData meta = rs.getMetaData();
+            int cols = meta.getColumnCount();
+            for (int c = 1; c <= cols; c++) {
+                out.append(meta.getColumnLabel(c)).append(c < cols ? " | " : "\n");
+            }
+            while (rs.next()) {
+                for (int c = 1; c <= cols; c++) {
+                    out.append(String.valueOf(rs.getObject(c))).append(c < cols ? " | " : "\n");
+                }
+            }
+        }
+        out.append("\n");
     }
 
     private int queryScalarInt(Connection conn, String sql) throws SQLException {

@@ -1,0 +1,107 @@
+=== Task 3: CSE Students (WHERE) ===
+student_id | student_name | department | email | admission_date
+1 | Aarav Sharma | CSE | aarav.sharma@college.edu | 2025-08-01
+2 | Ananya Iyer | CSE | ananya.iyer@college.edu | 2025-08-02
+7 | Eshan Verma | CSE | eshan.verma@college.edu | 2025-08-07
+10 | Ishita Bose | CSE | ishita.bose@college.edu | 2025-08-10
+
+=== Task 4: Courses Fee 5,000 - 20,000 (BETWEEN) ===
+course_id | course_name | category | course_fee
+102 | Database Design & MySQL | Data Engineering | 8500.00
+106 | Data Structures & Algorithms | Computer Science | 9500.00
+105 | Full Stack Web with React | Frontend Engineering | 12000.00
+101 | Core Java & Spring Boot | Backend Engineering | 15000.00
+
+=== Task 5: Students in Multiple Courses (INNER JOIN) ===
+student_id | student_name | department | enrolled_courses_count
+1 | Aarav Sharma | CSE | 2
+2 | Ananya Iyer | CSE | 2
+4 | Bhavya Nair | IT | 2
+7 | Eshan Verma | CSE | 2
+8 | Farah Khan | IT | 2
+10 | Ishita Bose | CSE | 2
+
+=== Task 6: All Students Including Unenrolled (LEFT JOIN) ===
+student_id | student_name | department | enrollment_id | course_name | enrollment_date
+1 | Aarav Sharma | CSE | 1001 | Core Java & Spring Boot | 2026-01-10
+1 | Aarav Sharma | CSE | 1002 | Database Design & MySQL | 2026-01-12
+2 | Ananya Iyer | CSE | 1003 | Core Java & Spring Boot | 2026-01-14
+2 | Ananya Iyer | CSE | 1004 | Full Stack Web with React | 2026-01-15
+3 | Arjun Mehta | ECE | 1005 | Database Design & MySQL | 2026-01-16
+4 | Bhavya Nair | IT | 1006 | Core Java & Spring Boot | 2026-01-18
+4 | Bhavya Nair | IT | 1007 | Cloud Architecture & Microservices | 2026-01-20
+5 | Chirag Patel | MECH | 1008 | Git & Agile Fundamentals | 2026-01-22
+6 | Divya Menon | ECE | 1009 | Database Design & MySQL | 2026-01-24
+7 | Eshan Verma | CSE | 1010 | Core Java & Spring Boot | 2026-01-25
+7 | Eshan Verma | CSE | 1011 | Data Structures & Algorithms | 2026-01-26
+8 | Farah Khan | IT | 1012 | Full Stack Web with React | 2026-01-27
+8 | Farah Khan | IT | 1013 | Database Design & MySQL | 2026-01-28
+9 | Gauri Deshmukh | MECH | 1014 | Data Structures & Algorithms | 2026-01-29
+10 | Ishita Bose | CSE | 1015 | Core Java & Spring Boot | 2026-02-01
+10 | Ishita Bose | CSE | 1016 | Cloud Architecture & Microservices | 2026-02-02
+11 | Harsh Vardhan | ECE | null | null | null
+12 | Kabir Joshi | IT | null | null | null
+
+=== Task 7: Course-Wise Enrollment Report (GROUP BY + COUNT) ===
+course_id | course_name | category | total_enrollments
+101 | Core Java & Spring Boot | Backend Engineering | 5
+102 | Database Design & MySQL | Data Engineering | 4
+104 | Cloud Architecture & Microservices | Cloud | 2
+105 | Full Stack Web with React | Frontend Engineering | 2
+106 | Data Structures & Algorithms | Computer Science | 2
+103 | Git & Agile Fundamentals | Developer Tools | 1
+
+=== Task 8: Courses > 3 Enrollments (HAVING) ===
+course_id | course_name | enrollment_count
+101 | Core Java & Spring Boot | 5
+102 | Database Design & MySQL | 4
+
+=== Task 9: Total Successful Payment Revenue (SUM) ===
+total_successful_revenue
+160500.00
+
+=== Task 10: Student-Course-Payment View ===
+student_name | course_name | enrollment_date | payment_status
+Aarav Sharma | Core Java & Spring Boot | 2026-01-10 | SUCCESS
+Aarav Sharma | Database Design & MySQL | 2026-01-12 | SUCCESS
+Ananya Iyer | Core Java & Spring Boot | 2026-01-14 | SUCCESS
+Ananya Iyer | Full Stack Web with React | 2026-01-15 | SUCCESS
+Arjun Mehta | Database Design & MySQL | 2026-01-16 | SUCCESS
+Bhavya Nair | Cloud Architecture & Microservices | 2026-01-20 | SUCCESS
+Bhavya Nair | Core Java & Spring Boot | 2026-01-18 | SUCCESS
+Chirag Patel | Git & Agile Fundamentals | 2026-01-22 | SUCCESS
+Divya Menon | Database Design & MySQL | 2026-01-24 | SUCCESS
+Eshan Verma | Core Java & Spring Boot | 2026-01-25 | SUCCESS
+Eshan Verma | Data Structures & Algorithms | 2026-01-26 | PENDING
+Farah Khan | Database Design & MySQL | 2026-01-28 | SUCCESS
+Farah Khan | Full Stack Web with React | 2026-01-27 | SUCCESS
+Gauri Deshmukh | Data Structures & Algorithms | 2026-01-29 | FAILED
+Ishita Bose | Cloud Architecture & Microservices | 2026-02-02 | UNPAID
+Ishita Bose | Core Java & Spring Boot | 2026-02-01 | SUCCESS
+
+=== Task 11: EXPLAIN Indexed Student Enrollment Query ===
+PLAN
+SELECT
+    "enrollment_id",
+    "student_id",
+    "course_id",
+    "enrollment_date",
+    "status"
+FROM "public"."enrollment"
+    /* public.fk_enrollment_student_INDEX_6: student_id = 1 */
+WHERE "student_id" = 1
+
+=== Task 13: Enrolled Without Successful Payment ===
+student_id | student_name | email | course_name | enrollment_id | latest_payment_status
+7 | Eshan Verma | eshan.verma@college.edu | Data Structures & Algorithms | 1011 | PENDING
+9 | Gauri Deshmukh | gauri.d@college.edu | Data Structures & Algorithms | 1014 | FAILED
+10 | Ishita Bose | ishita.bose@college.edu | Cloud Architecture & Microservices | 1016 | NOT_INITIATED
+
+=== Task 12A: Committed Payment 5017 ===
+payment_id | enrollment_id | amount | payment_status
+5017 | 1016 | 24000.00 | SUCCESS
+
+=== Task 12B: Course 101 After ROLLBACK ===
+course_id | course_name | course_fee
+101 | Core Java & Spring Boot | 15000.00
+

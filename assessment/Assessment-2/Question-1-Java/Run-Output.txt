@@ -1,0 +1,78 @@
+﻿==============================================================================================
+                    STUDENT PERFORMANCE ANALYTICS AND MANAGEMENT SYSTEM
+==============================================================================================
+
+--- 1. All Student Records (12 Students) ---
+ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
+ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
+ID: 103 | Name: Arjun Mehta      | Dept: ECE  | Sem: 3 | Marks: [68.0, 72.0, 70.0] | Total: 210.0 | Percentage: 70.00%
+ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
+ID: 105 | Name: Chirag Patel     | Dept: MECH | Sem: 5 | Marks: [62.0, 65.0, 58.0] | Total: 185.0 | Percentage: 61.67%
+ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
+ID: 107 | Name: Eshan Verma      | Dept: CSE  | Sem: 7 | Marks: [74.0, 76.0, 72.0] | Total: 222.0 | Percentage: 74.00%
+ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
+ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
+ID: 110 | Name: Harsh Vardhan    | Dept: ECE  | Sem: 5 | Marks: [55.0, 60.0, 64.0] | Total: 179.0 | Percentage: 59.67%
+ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
+
+--- 2. Students Scoring More Than 75% (Predicate + Streams) ---
+ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
+ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
+ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
+ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
+ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
+ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
+ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
+
+--- 3. Average Student Percentage (mapToDouble + average) ---
+Overall Average Percentage: 79.50%
+
+--- 4. Highest Scoring Student (Stream.max + Comparator + Optional) ---
+Topper -> ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+
+--- 5. Department-Wise Student Grouping (Collectors.groupingBy) ---
+Department: CSE (4 students)
+  ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
+  ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
+  ID: 107 | Name: Eshan Verma      | Dept: CSE  | Sem: 7 | Marks: [74.0, 76.0, 72.0] | Total: 222.0 | Percentage: 74.00%
+  ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
+Department: ECE (3 students)
+  ID: 103 | Name: Arjun Mehta      | Dept: ECE  | Sem: 3 | Marks: [68.0, 72.0, 70.0] | Total: 210.0 | Percentage: 70.00%
+  ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
+  ID: 110 | Name: Harsh Vardhan    | Dept: ECE  | Sem: 5 | Marks: [55.0, 60.0, 64.0] | Total: 179.0 | Percentage: 59.67%
+Department: MECH (2 students)
+  ID: 105 | Name: Chirag Patel     | Dept: MECH | Sem: 5 | Marks: [62.0, 65.0, 58.0] | Total: 185.0 | Percentage: 61.67%
+  ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
+Department: IT (3 students)
+  ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
+  ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
+  ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+
+--- 6. Students Sorted by Total Marks (Descending) ---
+ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
+ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
+ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
+ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
+ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
+ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
+ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
+ID: 107 | Name: Eshan Verma      | Dept: CSE  | Sem: 7 | Marks: [74.0, 76.0, 72.0] | Total: 222.0 | Percentage: 74.00%
+ID: 103 | Name: Arjun Mehta      | Dept: ECE  | Sem: 3 | Marks: [68.0, 72.0, 70.0] | Total: 210.0 | Percentage: 70.00%
+ID: 105 | Name: Chirag Patel     | Dept: MECH | Sem: 5 | Marks: [62.0, 65.0, 58.0] | Total: 185.0 | Percentage: 61.67%
+ID: 110 | Name: Harsh Vardhan    | Dept: ECE  | Sem: 5 | Marks: [55.0, 60.0, 64.0] | Total: 179.0 | Percentage: 59.67%
+
+--- 7. Student Search by ID (Optional) ---
+Found student ID 104: ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
+Student with ID 999 was not found.
+
+--- 8. Async Department-Wise Performance Report (CompletableFuture) ---
+Department   | Number of Students | Average Percentage
+----------------------------------------------------------
+CSE          | 4                  |            83.25%
+ECE          | 3                  |            71.89%
+IT           | 3                  |            88.78%
+MECH         | 2                  |            69.50%
+Asynchronous department-wise performance report generation completed successfully.

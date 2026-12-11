@@ -1,6 +1,4 @@
--- Assessment 2 Question 2: Online Course Enrollment & Analytics Management System (MySQL 8.0 DDL)
--- Task 1: Create Student, Course, Enrollment, and Payment tables with PK, FK, UNIQUE, and CHECK constraints
-
+-- 1. Student Table
 CREATE TABLE Student (
     student_id INT PRIMARY KEY,
     student_name VARCHAR(100) NOT NULL,
@@ -9,6 +7,7 @@ CREATE TABLE Student (
     admission_date DATE NOT NULL
 );
 
+-- 2. Course Table
 CREATE TABLE Course (
     course_id INT PRIMARY KEY,
     course_name VARCHAR(100) NOT NULL UNIQUE,
@@ -17,6 +16,7 @@ CREATE TABLE Course (
     CONSTRAINT chk_course_fee CHECK (course_fee > 0)
 );
 
+-- 3. Enrollment Table
 CREATE TABLE Enrollment (
     enrollment_id INT PRIMARY KEY,
     student_id INT NOT NULL,
@@ -29,9 +29,10 @@ CREATE TABLE Enrollment (
     CONSTRAINT chk_enrollment_status CHECK (status IN ('ACTIVE', 'COMPLETED', 'DROPPED'))
 );
 
+-- 4. Payment Table (allows 1:N payment retry attempts per enrollment)
 CREATE TABLE Payment (
     payment_id INT PRIMARY KEY,
-    enrollment_id INT NOT NULL UNIQUE,
+    enrollment_id INT NOT NULL,
     amount DECIMAL(10, 2) NOT NULL,
     payment_date DATE NOT NULL,
     payment_status VARCHAR(20) NOT NULL,
@@ -39,6 +40,3 @@ CREATE TABLE Payment (
     CONSTRAINT chk_payment_amount CHECK (amount > 0),
     CONSTRAINT chk_payment_status CHECK (payment_status IN ('SUCCESS', 'PENDING', 'FAILED'))
 );
-
--- Task 11: Index to improve student enrollment search performance
-CREATE INDEX idx_enrollment_student_course ON Enrollment (student_id, course_id);

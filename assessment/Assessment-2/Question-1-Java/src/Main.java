@@ -68,7 +68,10 @@ public class Main {
 
         System.out.println("\n--- 4. Highest Scoring Student (Stream.max + Comparator + Optional) ---");
         if (topper.isPresent()) {
-            System.out.println("Topper -> " + topper.get());
+            double highestTotal = topper.get().calculateTotalMarks();
+            students.stream()
+                    .filter(s -> Double.compare(s.calculateTotalMarks(), highestTotal) == 0)
+                    .forEach(s -> System.out.println("Topper -> " + s));
         } else {
             System.out.println("No student records available.");
         }
