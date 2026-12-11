@@ -1,78 +1,114 @@
-﻿==============================================================================================
-                    STUDENT PERFORMANCE ANALYTICS AND MANAGEMENT SYSTEM
-==============================================================================================
+﻿
+============================================================
+1. All Student Records
+============================================================
+ID: 101 | Name: Aarav Sharma     | Dept: Computer Science        | Sem: 5 | Marks: [89.0, 92.0, 86.0] | Total: 267.0/300 | Percentage: 89.00%
+ID: 102 | Name: Ananya Iyer      | Dept: Computer Science        | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0/300 | Percentage: 80.00%
+ID: 103 | Name: Arjun Mehta      | Dept: Computer Science        | Sem: 3 | Marks: [66.0, 70.0, 68.0] | Total: 204.0/300 | Percentage: 68.00%
+ID: 104 | Name: Bhavya Nair      | Dept: Information Technology  | Sem: 6 | Marks: [94.0, 91.0, 89.0] | Total: 274.0/300 | Percentage: 91.33%
+ID: 105 | Name: Chirag Patel     | Dept: Information Technology  | Sem: 4 | Marks: [70.0, 73.0, 69.0] | Total: 212.0/300 | Percentage: 70.67%
+ID: 106 | Name: Divya Menon      | Dept: Information Technology  | Sem: 6 | Marks: [82.0, 79.5, 84.0] | Total: 245.5/300 | Percentage: 81.83%
+ID: 107 | Name: Eshan Verma      | Dept: Artificial Intelligence | Sem: 5 | Marks: [95.0, 94.0, 96.5] | Total: 285.5/300 | Percentage: 95.17%
+ID: 108 | Name: Farah Khan       | Dept: Artificial Intelligence | Sem: 5 | Marks: [84.5, 86.0, 82.5] | Total: 253.0/300 | Percentage: 84.33%
+ID: 109 | Name: Gauri Deshmukh   | Dept: Artificial Intelligence | Sem: 3 | Marks: [60.0, 63.0, 61.0] | Total: 184.0/300 | Percentage: 61.33%
+ID: 110 | Name: Harsh Vardhan    | Dept: Electronics             | Sem: 4 | Marks: [79.0, 83.0, 77.5] | Total: 239.5/300 | Percentage: 79.83%
+ID: 111 | Name: Ishita Bose      | Dept: Electronics             | Sem: 6 | Marks: [68.0, 72.0, 69.5] | Total: 209.5/300 | Percentage: 69.83%
+ID: 112 | Name: Kabir Joshi      | Dept: Electronics             | Sem: 4 | Marks: [86.0, 88.5, 90.0] | Total: 264.5/300 | Percentage: 88.17%
 
---- 1. All Student Records (12 Students) ---
-ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
-ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
-ID: 103 | Name: Arjun Mehta      | Dept: ECE  | Sem: 3 | Marks: [68.0, 72.0, 70.0] | Total: 210.0 | Percentage: 70.00%
-ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
-ID: 105 | Name: Chirag Patel     | Dept: MECH | Sem: 5 | Marks: [62.0, 65.0, 58.0] | Total: 185.0 | Percentage: 61.67%
-ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
-ID: 107 | Name: Eshan Verma      | Dept: CSE  | Sem: 7 | Marks: [74.0, 76.0, 72.0] | Total: 222.0 | Percentage: 74.00%
-ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
-ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
-ID: 110 | Name: Harsh Vardhan    | Dept: ECE  | Sem: 5 | Marks: [55.0, 60.0, 64.0] | Total: 179.0 | Percentage: 59.67%
-ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
-ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
+============================================================
+2. Students Scoring Above 75%
+============================================================
+ID: 101 | Name: Aarav Sharma     | Dept: Computer Science        | Sem: 5 | Marks: [89.0, 92.0, 86.0] | Total: 267.0/300 | Percentage: 89.00%
+ID: 102 | Name: Ananya Iyer      | Dept: Computer Science        | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0/300 | Percentage: 80.00%
+ID: 104 | Name: Bhavya Nair      | Dept: Information Technology  | Sem: 6 | Marks: [94.0, 91.0, 89.0] | Total: 274.0/300 | Percentage: 91.33%
+ID: 106 | Name: Divya Menon      | Dept: Information Technology  | Sem: 6 | Marks: [82.0, 79.5, 84.0] | Total: 245.5/300 | Percentage: 81.83%
+ID: 107 | Name: Eshan Verma      | Dept: Artificial Intelligence | Sem: 5 | Marks: [95.0, 94.0, 96.5] | Total: 285.5/300 | Percentage: 95.17%
+ID: 108 | Name: Farah Khan       | Dept: Artificial Intelligence | Sem: 5 | Marks: [84.5, 86.0, 82.5] | Total: 253.0/300 | Percentage: 84.33%
+ID: 110 | Name: Harsh Vardhan    | Dept: Electronics             | Sem: 4 | Marks: [79.0, 83.0, 77.5] | Total: 239.5/300 | Percentage: 79.83%
+ID: 112 | Name: Kabir Joshi      | Dept: Electronics             | Sem: 4 | Marks: [86.0, 88.5, 90.0] | Total: 264.5/300 | Percentage: 88.17%
 
---- 2. Students Scoring More Than 75% (Predicate + Streams) ---
-ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
-ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
-ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
-ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
-ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
-ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
-ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
-ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
+============================================================
+3. Average Student Marks
+============================================================
+Average Total Marks : 239.88 / 300
+Average Percentage  : 79.96%
 
---- 3. Average Student Percentage (mapToDouble + average) ---
-Overall Average Percentage: 79.50%
+============================================================
+4. Topper Details
+============================================================
+Topper -> ID: 107 | Name: Eshan Verma      | Dept: Artificial Intelligence | Sem: 5 | Marks: [95.0, 94.0, 96.5] | Total: 285.5/300 | Percentage: 95.17%
 
---- 4. Highest Scoring Student (Stream.max + Comparator + Optional) ---
-Topper -> ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+============================================================
+5. Students Sorted by Total Marks
+============================================================
+ID: 107 | Name: Eshan Verma      | Dept: Artificial Intelligence | Sem: 5 | Marks: [95.0, 94.0, 96.5] | Total: 285.5/300 | Percentage: 95.17%
+ID: 104 | Name: Bhavya Nair      | Dept: Information Technology  | Sem: 6 | Marks: [94.0, 91.0, 89.0] | Total: 274.0/300 | Percentage: 91.33%
+ID: 101 | Name: Aarav Sharma     | Dept: Computer Science        | Sem: 5 | Marks: [89.0, 92.0, 86.0] | Total: 267.0/300 | Percentage: 89.00%
+ID: 112 | Name: Kabir Joshi      | Dept: Electronics             | Sem: 4 | Marks: [86.0, 88.5, 90.0] | Total: 264.5/300 | Percentage: 88.17%
+ID: 108 | Name: Farah Khan       | Dept: Artificial Intelligence | Sem: 5 | Marks: [84.5, 86.0, 82.5] | Total: 253.0/300 | Percentage: 84.33%
+ID: 106 | Name: Divya Menon      | Dept: Information Technology  | Sem: 6 | Marks: [82.0, 79.5, 84.0] | Total: 245.5/300 | Percentage: 81.83%
+ID: 102 | Name: Ananya Iyer      | Dept: Computer Science        | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0/300 | Percentage: 80.00%
+ID: 110 | Name: Harsh Vardhan    | Dept: Electronics             | Sem: 4 | Marks: [79.0, 83.0, 77.5] | Total: 239.5/300 | Percentage: 79.83%
+ID: 105 | Name: Chirag Patel     | Dept: Information Technology  | Sem: 4 | Marks: [70.0, 73.0, 69.0] | Total: 212.0/300 | Percentage: 70.67%
+ID: 111 | Name: Ishita Bose      | Dept: Electronics             | Sem: 6 | Marks: [68.0, 72.0, 69.5] | Total: 209.5/300 | Percentage: 69.83%
+ID: 103 | Name: Arjun Mehta      | Dept: Computer Science        | Sem: 3 | Marks: [66.0, 70.0, 68.0] | Total: 204.0/300 | Percentage: 68.00%
+ID: 109 | Name: Gauri Deshmukh   | Dept: Artificial Intelligence | Sem: 3 | Marks: [60.0, 63.0, 61.0] | Total: 184.0/300 | Percentage: 61.33%
 
---- 5. Department-Wise Student Grouping (Collectors.groupingBy) ---
-Department: CSE (4 students)
-  ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
-  ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
-  ID: 107 | Name: Eshan Verma      | Dept: CSE  | Sem: 7 | Marks: [74.0, 76.0, 72.0] | Total: 222.0 | Percentage: 74.00%
-  ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
-Department: ECE (3 students)
-  ID: 103 | Name: Arjun Mehta      | Dept: ECE  | Sem: 3 | Marks: [68.0, 72.0, 70.0] | Total: 210.0 | Percentage: 70.00%
-  ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
-  ID: 110 | Name: Harsh Vardhan    | Dept: ECE  | Sem: 5 | Marks: [55.0, 60.0, 64.0] | Total: 179.0 | Percentage: 59.67%
-Department: MECH (2 students)
-  ID: 105 | Name: Chirag Patel     | Dept: MECH | Sem: 5 | Marks: [62.0, 65.0, 58.0] | Total: 185.0 | Percentage: 61.67%
-  ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
-Department: IT (3 students)
-  ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
-  ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
-  ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
+============================================================
+6. Department-wise Student Grouping
+============================================================
+Department: Computer Science (3 students)
+   - ID: 101 | Name: Aarav Sharma     | Dept: Computer Science        | Sem: 5 | Marks: [89.0, 92.0, 86.0] | Total: 267.0/300 | Percentage: 89.00%
+   - ID: 102 | Name: Ananya Iyer      | Dept: Computer Science        | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0/300 | Percentage: 80.00%
+   - ID: 103 | Name: Arjun Mehta      | Dept: Computer Science        | Sem: 3 | Marks: [66.0, 70.0, 68.0] | Total: 204.0/300 | Percentage: 68.00%
+Department: Information Technology (3 students)
+   - ID: 104 | Name: Bhavya Nair      | Dept: Information Technology  | Sem: 6 | Marks: [94.0, 91.0, 89.0] | Total: 274.0/300 | Percentage: 91.33%
+   - ID: 105 | Name: Chirag Patel     | Dept: Information Technology  | Sem: 4 | Marks: [70.0, 73.0, 69.0] | Total: 212.0/300 | Percentage: 70.67%
+   - ID: 106 | Name: Divya Menon      | Dept: Information Technology  | Sem: 6 | Marks: [82.0, 79.5, 84.0] | Total: 245.5/300 | Percentage: 81.83%
+Department: Artificial Intelligence (3 students)
+   - ID: 107 | Name: Eshan Verma      | Dept: Artificial Intelligence | Sem: 5 | Marks: [95.0, 94.0, 96.5] | Total: 285.5/300 | Percentage: 95.17%
+   - ID: 108 | Name: Farah Khan       | Dept: Artificial Intelligence | Sem: 5 | Marks: [84.5, 86.0, 82.5] | Total: 253.0/300 | Percentage: 84.33%
+   - ID: 109 | Name: Gauri Deshmukh   | Dept: Artificial Intelligence | Sem: 3 | Marks: [60.0, 63.0, 61.0] | Total: 184.0/300 | Percentage: 61.33%
+Department: Electronics (3 students)
+   - ID: 110 | Name: Harsh Vardhan    | Dept: Electronics             | Sem: 4 | Marks: [79.0, 83.0, 77.5] | Total: 239.5/300 | Percentage: 79.83%
+   - ID: 111 | Name: Ishita Bose      | Dept: Electronics             | Sem: 6 | Marks: [68.0, 72.0, 69.5] | Total: 209.5/300 | Percentage: 69.83%
+   - ID: 112 | Name: Kabir Joshi      | Dept: Electronics             | Sem: 4 | Marks: [86.0, 88.5, 90.0] | Total: 264.5/300 | Percentage: 88.17%
 
---- 6. Students Sorted by Total Marks (Descending) ---
-ID: 111 | Name: Ishita Bose      | Dept: IT   | Sem: 3 | Marks: [90.0, 93.0, 96.0] | Total: 279.0 | Percentage: 93.00%
-ID: 101 | Name: Aarav Sharma     | Dept: CSE  | Sem: 5 | Marks: [92.0, 88.0, 95.0] | Total: 275.0 | Percentage: 91.67%
-ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
-ID: 112 | Name: Kabir Joshi      | Dept: CSE  | Sem: 3 | Marks: [88.0, 84.0, 90.0] | Total: 262.0 | Percentage: 87.33%
-ID: 106 | Name: Divya Menon      | Dept: ECE  | Sem: 3 | Marks: [85.0, 89.0, 84.0] | Total: 258.0 | Percentage: 86.00%
-ID: 108 | Name: Farah Khan       | Dept: IT   | Sem: 5 | Marks: [81.0, 79.0, 86.0] | Total: 246.0 | Percentage: 82.00%
-ID: 102 | Name: Ananya Iyer      | Dept: CSE  | Sem: 5 | Marks: [78.0, 82.0, 80.0] | Total: 240.0 | Percentage: 80.00%
-ID: 109 | Name: Gauri Deshmukh   | Dept: MECH | Sem: 7 | Marks: [77.0, 80.0, 75.0] | Total: 232.0 | Percentage: 77.33%
-ID: 107 | Name: Eshan Verma      | Dept: CSE  | Sem: 7 | Marks: [74.0, 76.0, 72.0] | Total: 222.0 | Percentage: 74.00%
-ID: 103 | Name: Arjun Mehta      | Dept: ECE  | Sem: 3 | Marks: [68.0, 72.0, 70.0] | Total: 210.0 | Percentage: 70.00%
-ID: 105 | Name: Chirag Patel     | Dept: MECH | Sem: 5 | Marks: [62.0, 65.0, 58.0] | Total: 185.0 | Percentage: 61.67%
-ID: 110 | Name: Harsh Vardhan    | Dept: ECE  | Sem: 5 | Marks: [55.0, 60.0, 64.0] | Total: 179.0 | Percentage: 59.67%
+============================================================
+7. Optional Demonstration
+============================================================
+Searching for Student ID 104:
+Found: ID: 104 | Name: Bhavya Nair      | Dept: Information Technology  | Sem: 6 | Marks: [94.0, 91.0, 89.0] | Total: 274.0/300 | Percentage: 91.33%
+Searching for Student ID 999:
+Student record not found for ID: 999
 
---- 7. Student Search by ID (Optional) ---
-Found student ID 104: ID: 104 | Name: Bhavya Nair      | Dept: IT   | Sem: 7 | Marks: [94.0, 91.0, 89.0] | Total: 274.0 | Percentage: 91.33%
-Student with ID 999 was not found.
-
---- 8. Async Department-Wise Performance Report (CompletableFuture) ---
-Department   | Number of Students | Average Percentage
-----------------------------------------------------------
-CSE          | 4                  |            83.25%
-ECE          | 3                  |            71.89%
-IT           | 3                  |            88.78%
-MECH         | 2                  |            69.50%
-Asynchronous department-wise performance report generation completed successfully.
+============================================================
+8. Asynchronous Department-wise Performance Report
+============================================================
+[Async] Generating department-wise report on thread: ForkJoinPool.commonPool-worker-13
+------------------------------------------------------------
+Department Name           : Computer Science
+Total Number of Students  : 3
+Average Percentage        : 79.00%
+Highest-Performing Student: Aarav Sharma (ID: 101, Total: 267.0/300, 89.00%)
+Performance Summary       : Very Good - Strong overall department performance
+------------------------------------------------------------
+Department Name           : Information Technology
+Total Number of Students  : 3
+Average Percentage        : 81.28%
+Highest-Performing Student: Bhavya Nair (ID: 104, Total: 274.0/300, 91.33%)
+Performance Summary       : Very Good - Strong overall department performance
+------------------------------------------------------------
+Department Name           : Artificial Intelligence
+Total Number of Students  : 3
+Average Percentage        : 80.28%
+Highest-Performing Student: Eshan Verma (ID: 107, Total: 285.5/300, 95.17%)
+Performance Summary       : Very Good - Strong overall department performance
+------------------------------------------------------------
+Department Name           : Electronics
+Total Number of Students  : 3
+Average Percentage        : 79.28%
+Highest-Performing Student: Kabir Joshi (ID: 112, Total: 264.5/300, 88.17%)
+Performance Summary       : Very Good - Strong overall department performance
+------------------------------------------------------------
+Asynchronous department-wise performance report completed successfully.

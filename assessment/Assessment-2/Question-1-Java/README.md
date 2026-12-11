@@ -1,60 +1,58 @@
 # Student Performance Analytics and Management System
 
-## Project Description
-A clean, console-based Core Java application that manages student academic records across three subjects and generates performance analytics using Java 8+ functional programming, the Streams API, `Optional`, unmodifiable collections, and `CompletableFuture`.
+## Project Overview
+The **Student Performance Analytics and Management System** is a modular Core Java + Maven console application that manages student academic records across three subjects and generates performance analytics using Modern Java (Java 8–21) functional programming, the Streams API, `Optional`, immutable collections, and `CompletableFuture`.
 
 ## Technologies Used
-- Core Java (Java 8+ standard library only — no external frameworks or databases)
-- Java Collections Framework (`List`, `Map`, `Collections.unmodifiableList`, `Collections.unmodifiableMap`)
+- Java 21
+- Apache Maven
+- JUnit 5
+- Java Collections Framework (`List.of`, `List.copyOf`, `Collections.unmodifiableMap`)
 - Functional Interfaces (`Predicate<Student>`) & Lambda Expressions
-- Streams API & `Collectors` (`groupingBy`, `summarizingDouble`, `collectingAndThen`)
+- Streams API & `Collectors` (`groupingBy`, `toUnmodifiableList`)
 - `Optional` & `Comparator`
-- `CompletableFuture` (`supplyAsync`, `join`)
+- `CompletableFuture` (`supplyAsync`, `exceptionally`, `join`)
 
 ## Project Structure
 ```text
 Question-1-Java/
 ├── src/
-│   ├── Student.java
-│   └── Main.java
+│   ├── main/java/com/hcl/studentanalytics/
+│   │   ├── model/
+│   │   │   └── Student.java
+│   │   ├── data/
+│   │   │   └── StudentData.java
+│   │   ├── service/
+│   │   │   └── StudentService.java
+│   │   ├── report/
+│   │   │   └── PerformanceReport.java
+│   │   └── Main.java
+│   └── test/java/com/hcl/studentanalytics/
+│       └── StudentServiceTest.java
+├── pom.xml
 ├── Run-Output.txt
 ├── README.md
 └── .gitignore
 ```
 
-## Java Version Requirements
-- Java 8 or above (verified compiling with `--release 8` and running cleanly on JVM).
-
-## How to Compile and Run
-From inside the `Question-1-Java/` directory:
-
-```bash
-javac -d out src/Student.java src/Main.java
-java -cp out Main
-```
-
-## Java Concepts Implemented
+## Java Concepts Demonstrated
 
 | Concept | Implementation |
 |---|---|
-| OOP & Encapsulation | `Student.java` private `final` fields, validated constructor, getters, `calculateTotalMarks()`, `calculatePercentage()`, `toString()` |
-| Unmodifiable Collections | `Collections.unmodifiableList`, `Collections.unmodifiableMap` |
-| Lambda Expressions & `Predicate` | `Predicate<Student> scoredAbove75 = student -> student.calculatePercentage() > 75.0` |
-| Method References | `Student::calculatePercentage`, `Student::calculateTotalMarks`, `Student::getDepartment`, `System.out::println`, `Collections::unmodifiableList` |
-| Streams API | `filter()`, `mapToDouble()`, `average()`, `max()`, `sorted()` |
-| `Collectors` | `Collectors.groupingBy()`, `Collectors.collectingAndThen()`, `Collectors.summarizingDouble()` |
-| `Comparator` | Descending sort by total marks (`Comparator.comparingDouble(Student::calculateTotalMarks).reversed()`) |
-| `Optional` | Highest scorer lookup (`Stream.max()`) and student search by ID handling unavailable records |
-| `CompletableFuture` | Asynchronous department-wise performance report using `CompletableFuture.supplyAsync()` and `join()` |
+| OOP & Encapsulation | `Student.java` private `final` fields, range-validated constructor (`0..100`), `getTotalMarks()`, `getPercentage()`, `toString()` |
+| Separation of Concerns | Distinct `model`, `data`, `service`, `report`, and `Main` packages |
+| Lambda Expressions & `Predicate` | `Predicate<Student> aboveThreshold = student -> student.getPercentage() > threshold` |
+| Method References | `Student::getPercentage`, `Student::getTotalMarks`, `Student::getDepartment`, `System.out::println` |
+| Streams API & `Collectors` | `filter()`, `mapToDouble()`, `average()`, `max()`, `sorted()`, `Collectors.groupingBy()` |
+| `Comparator` | Descending ranking by total marks with `studentId` tie-breaker |
+| `Optional` | Topper lookup and student ID search handling unavailable records |
+| Immutable Collections | `List.of()`, `List.copyOf()`, `Collections.unmodifiableMap()` |
+| `CompletableFuture` | Asynchronous department-wise performance report (`supplyAsync` + `join`) |
 
-## Expected Output Sections
-1. All Student Records (12 Students)
-2. Students Scoring More Than 75% (`Predicate` + Streams)
-3. Overall Average Student Percentage (`mapToDouble` + `average`)
-4. Highest Scoring Student (`Stream.max` + `Comparator` + `Optional`)
-5. Department-Wise Student Grouping (`Collectors.groupingBy`)
-6. Students Sorted by Total Marks Descending (`Comparator`)
-7. Student Search by ID (`Optional`)
-8. Asynchronous Department-Wise Performance Report (`CompletableFuture`)
+## How to Compile, Test & Run
+```powershell
+mvn clean test
+mvn -q exec:java
+```
 
 Saved console output is available in [`Run-Output.txt`](./Run-Output.txt).
