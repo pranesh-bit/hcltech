@@ -1,0 +1,86 @@
+=== Task 3A: WHERE (Computer Science) ===
+student_id | student_name | department | email
+1 | Aarav Sharma | Computer Science | aarav.sharma@hcluni.edu
+2 | Ananya Iyer | Computer Science | ananya.iyer@hcluni.edu
+7 | Eshan Verma | Computer Science | eshan.verma@hcluni.edu
+10 | Ishita Bose | Computer Science | ishita.bose@hcluni.edu
+
+=== Task 3B: IN (CS & IT) ===
+student_id | student_name | department
+1 | Aarav Sharma | Computer Science
+2 | Ananya Iyer | Computer Science
+7 | Eshan Verma | Computer Science
+10 | Ishita Bose | Computer Science
+4 | Bhavya Nair | Information Technology
+8 | Farah Khan | Information Technology
+12 | Kabir Joshi | Information Technology
+
+=== Task 3C: BETWEEN (Fee 5,000 - 18,000) ===
+course_id | course_name | category | course_fee
+102 | Database Systems & SQL | Data | 9500.00
+106 | Data Structures & Algorithms | Core CS | 10500.00
+105 | React & Modern Frontend | Frontend | 12000.00
+101 | Core Java & Spring Boot | Backend | 15000.00
+
+=== Task 3D: LIKE 'A%' ===
+student_id | student_name | department
+1 | Aarav Sharma | Computer Science
+2 | Ananya Iyer | Computer Science
+3 | Arjun Mehta | Electronics
+
+=== Task 4A: INNER JOIN (Enrolled Students) ===
+student_id | student_name | department | course_name | enrollment_date | grade_score | status
+1 | Aarav Sharma | Computer Science | Core Java & Spring Boot | 2026-01-10 | 91.50 | COMPLETED
+1 | Aarav Sharma | Computer Science | Database Systems & SQL | 2026-01-12 | 88.00 | COMPLETED
+2 | Ananya Iyer | Computer Science | Core Java & Spring Boot | 2026-01-14 | 84.00 | ACTIVE
+2 | Ananya Iyer | Computer Science | React & Modern Frontend | 2026-01-15 | 79.50 | ACTIVE
+3 | Arjun Mehta | Electronics | Database Systems & SQL | 2026-01-16 | 74.00 | ACTIVE
+4 | Bhavya Nair | Information Technology | Core Java & Spring Boot | 2026-01-18 | 93.00 | COMPLETED
+4 | Bhavya Nair | Information Technology | Cloud Native Microservices | 2026-01-20 | 89.00 | ACTIVE
+5 | Chirag Patel | Mechanical | Git & DevOps Essentials | 2026-01-22 | 71.00 | COMPLETED
+6 | Divya Menon | Electronics | Database Systems & SQL | 2026-01-24 | 82.50 | ACTIVE
+7 | Eshan Verma | Computer Science | Core Java & Spring Boot | 2026-01-25 | 95.00 | COMPLETED
+7 | Eshan Verma | Computer Science | Data Structures & Algorithms | 2026-01-26 | 90.00 | ACTIVE
+8 | Farah Khan | Information Technology | Database Systems & SQL | 2026-01-28 | 81.00 | ACTIVE
+8 | Farah Khan | Information Technology | React & Modern Frontend | 2026-01-27 | 85.00 | ACTIVE
+9 | Gauri Deshmukh | Mechanical | Data Structures & Algorithms | 2026-01-29 | 76.50 | ACTIVE
+10 | Ishita Bose | Computer Science | Core Java & Spring Boot | 2026-02-01 | 87.50 | ACTIVE
+10 | Ishita Bose | Computer Science | Cloud Native Microservices | 2026-02-02 | 86.00 | ACTIVE
+
+=== Task 4B: LEFT JOIN (All Students) ===
+student_id | student_name | department | course_name | status
+1 | Aarav Sharma | Computer Science | Core Java & Spring Boot | COMPLETED
+1 | Aarav Sharma | Computer Science | Database Systems & SQL | COMPLETED
+2 | Ananya Iyer | Computer Science | Core Java & Spring Boot | ACTIVE
+2 | Ananya Iyer | Computer Science | React & Modern Frontend | ACTIVE
+3 | Arjun Mehta | Electronics | Database Systems & SQL | ACTIVE
+4 | Bhavya Nair | Information Technology | Core Java & Spring Boot | COMPLETED
+4 | Bhavya Nair | Information Technology | Cloud Native Microservices | ACTIVE
+5 | Chirag Patel | Mechanical | Git & DevOps Essentials | COMPLETED
+6 | Divya Menon | Electronics | Database Systems & SQL | ACTIVE
+7 | Eshan Verma | Computer Science | Core Java & Spring Boot | COMPLETED
+7 | Eshan Verma | Computer Science | Data Structures & Algorithms | ACTIVE
+8 | Farah Khan | Information Technology | Database Systems & SQL | ACTIVE
+8 | Farah Khan | Information Technology | React & Modern Frontend | ACTIVE
+9 | Gauri Deshmukh | Mechanical | Data Structures & Algorithms | ACTIVE
+10 | Ishita Bose | Computer Science | Core Java & Spring Boot | ACTIVE
+10 | Ishita Bose | Computer Science | Cloud Native Microservices | ACTIVE
+11 | Harsh Vardhan | Electronics | null | null
+12 | Kabir Joshi | Information Technology | null | null
+
+=== Task 5: Course-Wise Report (GROUP BY + HAVING + COUNT + AVG) ===
+course_id | course_name | category | enrollment_count | average_score
+101 | Core Java & Spring Boot | Backend | 5 | 90.20
+102 | Database Systems & SQL | Data | 4 | 81.38
+104 | Cloud Native Microservices | Cloud | 2 | 87.50
+106 | Data Structures & Algorithms | Core CS | 2 | 83.25
+105 | React & Modern Frontend | Frontend | 2 | 82.25
+
+=== Task 6A: Committed Enrollment 1017 ===
+enrollment_id | student_id | course_id | status
+1017 | 11 | 105 | ACTIVE
+
+=== Task 6B: Course 101 Fee After ROLLBACK ===
+course_id | course_name | course_fee
+101 | Core Java & Spring Boot | 15000.00
+
