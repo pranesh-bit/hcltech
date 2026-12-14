@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: insurance-platform-starter
+  profiles:
+    active: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,beans
+
+app:
+  platform:
+    serviceName: Insurance Domain Starter
+    environment: DEFAULT
+    maxBatchSize: 25

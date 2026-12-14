@@ -1,0 +1,8 @@
+server:
+  port: 8081
+
+app:
+  platform:
+    serviceName: Insurance Domain Starter (DEV)
+    environment: DEVELOPMENT
+    maxBatchSize: 10
