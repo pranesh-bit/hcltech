@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDateTime;
+
 public final class CustomerDtos {
 
     private CustomerDtos() {}
@@ -22,19 +24,16 @@ public final class CustomerDtos {
             @Pattern(regexp = "^[0-9]{10,15}$", message = "Phone must contain 10-15 digits")
             String phone,
 
-            @NotBlank(message = "Government ID is required")
-            @Size(min = 5, max = 50, message = "Government ID must be 5-50 characters")
-            String governmentId,
-
-            @NotBlank(message = "City is required")
-            @Size(max = 60, message = "City must not exceed 60 characters")
-            String city
+            @Size(max = 250, message = "Address must not exceed 250 characters")
+            String address
     ) {}
 
     public record CustomerResponse(
             Long id,
             String fullName,
-            String maskedEmail,
-            String city
+            String email,
+            String phone,
+            String address,
+            LocalDateTime createdAt
     ) {}
 }

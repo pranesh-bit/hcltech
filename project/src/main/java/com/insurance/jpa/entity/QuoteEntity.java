@@ -25,6 +25,9 @@ public class QuoteEntity {
     @JoinColumn(name = "product_id", nullable = false)
     private ProductEntity product;
 
+    @Column(name = "sum_insured", nullable = false, precision = 15, scale = 2)
+    private BigDecimal sumInsured;
+
     @Column(name = "quoted_premium", nullable = false, precision = 15, scale = 2)
     private BigDecimal quotedPremium;
 
@@ -41,10 +44,11 @@ public class QuoteEntity {
     protected QuoteEntity() {}
 
     public QuoteEntity(String quoteCode, CustomerEntity customer, ProductEntity product,
-                       BigDecimal quotedPremium, LocalDateTime validUntil) {
+                       BigDecimal sumInsured, BigDecimal quotedPremium, LocalDateTime validUntil) {
         this.quoteCode = quoteCode;
         this.customer = customer;
         this.product = product;
+        this.sumInsured = sumInsured;
         this.quotedPremium = quotedPremium;
         this.validUntil = validUntil;
     }
@@ -53,6 +57,7 @@ public class QuoteEntity {
     public String getQuoteCode() { return quoteCode; }
     public CustomerEntity getCustomer() { return customer; }
     public ProductEntity getProduct() { return product; }
+    public BigDecimal getSumInsured() { return sumInsured; }
     public BigDecimal getQuotedPremium() { return quotedPremium; }
     public QuoteStatus getStatus() { return status; }
     public void setStatus(QuoteStatus status) { this.status = status; }

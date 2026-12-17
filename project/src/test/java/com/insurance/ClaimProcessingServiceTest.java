@@ -92,12 +92,12 @@ class ClaimProcessingServiceTest {
         assertThrows(UnauthorizedOfficerActionException.class,
                 () -> claimService.verifyAndAssessClaim(policyholder, claim.getClaimNumber(), 110_000.0, 10_000.0, "Self-review"));
 
-        // Valid multi-stage workflow -> PARTIALLY_APPROVED -> SETTLED
+        // Valid workflow -> UNDER_REVIEW -> APPROVED -> SETTLED
         claimService.verifyAndAssessClaim(officer, claim.getClaimNumber(), 110_000.0, 10_000.0, "Deductible applied");
-        assertEquals(ClaimStatus.PENDING_DECISION, claim.getStatus());
+        assertEquals(ClaimStatus.UNDER_REVIEW, claim.getStatus());
 
         claimService.approveClaim(officer, claim.getClaimNumber(), 100_000.0, "Approved minus deductible");
-        assertEquals(ClaimStatus.PARTIALLY_APPROVED, claim.getStatus());
+        assertEquals(ClaimStatus.APPROVED, claim.getStatus());
         assertEquals(200_000.0, activePolicy.getRemainingCoverage(), 0.01);
 
         Settlement settlement = claimService.settleClaim("SET-101", officer, claim.getClaimNumber(), 100_000.0);

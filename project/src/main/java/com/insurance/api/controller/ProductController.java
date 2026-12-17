@@ -21,7 +21,7 @@ import java.net.URI;
 
 @RestController
 @RequestMapping("/api/v1/products")
-@Tag(name = "Products", description = "FR1 — Insurance product catalog management")
+@Tag(name = "Products", description = "Insurance product catalog management")
 public class ProductController {
 
     private final ProductCatalogJpaService productService;
@@ -39,12 +39,21 @@ public class ProductController {
         return productService.listActiveProducts(type, pageable);
     }
 
-    @GetMapping(value = "/{productCode}", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
-    @Operation(summary = "Get product details by product code")
+    @GetMapping(value = "/type/{type}", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    @Operation(summary = "List active insurance products filtered by ProductType (HEALTH, MOTOR, LIFE)")
+    public Page<ProductResponse> listProductsByType(
+            @PathVariable ProductType type,
+            @PageableDefault(size = 10, sort = "productCode") Pageable pageable
+    ) {
+        return productService.listActiveProducts(type, pageable);
+    }
+
+    @GetMapping(value = "/{idOrCode}", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    @Operation(summary = "Get product details by numeric ID or product code")
     @ApiResponse(responseCode = "200", description = "Product found")
     @ApiResponse(responseCode = "404", description = "Product not found")
-    public ProductResponse getProduct(@PathVariable String productCode) {
-        return productService.getByCode(productCode);
+    public ProductResponse getProduct(@PathVariable String idOrCode) {
+        return productService.getByIdOrCode(idOrCode);
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -61,29 +70,29 @@ public class ProductController {
         return ResponseEntity.created(location).body(created);
     }
 
-    @PutMapping("/{productCode}")
-    @Operation(summary = "Replace an existing insurance product (idempotent)")
+    @PutMapping("/{idOrCode}")
+    @Operation(summary = "Update an existing insurance product by ID or code")
     public ProductResponse replaceProduct(
-            @PathVariable String productCode,
+            @PathVariable String idOrCode,
             @Valid @RequestBody CreateProductRequest request
     ) {
-        return productService.replaceProduct(productCode, request);
+        return productService.replaceProduct(idOrCode, request);
     }
 
-    @PatchMapping("/{productCode}")
+    @PatchMapping("/{idOrCode}")
     @Operation(summary = "Partially update product attributes without mutating historical policies")
     public ProductResponse patchProduct(
-            @PathVariable String productCode,
+            @PathVariable String idOrCode,
             @Valid @RequestBody PatchProductRequest request
     ) {
-        return productService.patchProduct(productCode, request);
+        return productService.patchProduct(idOrCode, request);
     }
 
-    @DeleteMapping("/{productCode}")
-    @Operation(summary = "Soft-deactivate a product from active catalog")
+    @DeleteMapping("/{idOrCode}")
+    @Operation(summary = "Soft-deactivate a product instead of deleting referenced records")
     @ApiResponse(responseCode = "204", description = "Product deactivated")
-    public ResponseEntity<Void> deactivateProduct(@PathVariable String productCode) {
-        productService.deactivateProduct(productCode);
+    public ResponseEntity<Void> deactivateProduct(@PathVariable String idOrCode) {
+        productService.deactivateProduct(idOrCode);
         return ResponseEntity.noContent().build();
     }
 }

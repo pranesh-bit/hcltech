@@ -126,10 +126,10 @@ class FilterAnalyticsAndModernJavaTest {
         assertEquals("POL-HLT-401", summary.policyNumber());
         assertEquals("HEALTH", summary.productCategory());
 
-        ClaimWorkflowState state = new ClaimWorkflowState.PartiallyApproved(
-                "CLM-1001", BigDecimal.valueOf(120_000), BigDecimal.valueOf(100_000), "Deductible applied");
+        ClaimWorkflowState state = new ClaimWorkflowState.Approved(
+                "CLM-1001", BigDecimal.valueOf(100_000), "Meera Nair");
         assertTrue(InsuranceModernApiService.canProceedToSettlement(state));
-        assertTrue(InsuranceModernApiService.summarizeClaimState(state).contains("PARTIALLY APPROVED"));
+        assertTrue(InsuranceModernApiService.summarizeClaimState(state).contains("APPROVED"));
 
         String email = InsuranceModernApiService.buildClaimNotificationEmail(summary, state);
         assertTrue(email.contains("Subject: Insurance Claim Update"));

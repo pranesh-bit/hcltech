@@ -35,24 +35,22 @@ public final class ClaimDtos {
             @PastOrPresent(message = "Incident date cannot be in the future")
             LocalDate incidentDate,
 
-            @NotNull(message = "Claim priority is required")
             ClaimPriority priority
     ) {}
 
-    public record ClaimStageRequest(
-            @NotNull(message = "Target claim status is required")
-            ClaimStatus targetStatus,
-
-            @Size(max = 500, message = "Remarks must not exceed 500 characters")
-            String remarks
-    ) {}
-
-    public record ClaimDecisionRequest(
+    public record ApproveClaimRequest(
+            @NotNull(message = "Approved amount is required")
             @Positive(message = "Approved amount must be positive")
             BigDecimal approvedAmount,
 
             @NotBlank(message = "Decision reason is mandatory")
             @Size(max = 500, message = "Decision reason must not exceed 500 characters")
+            String reason
+    ) {}
+
+    public record RejectClaimRequest(
+            @NotBlank(message = "Rejection reason is mandatory")
+            @Size(max = 500, message = "Rejection reason must not exceed 500 characters")
             String reason
     ) {}
 

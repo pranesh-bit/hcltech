@@ -19,7 +19,7 @@ import java.net.URI;
 
 @RestController
 @RequestMapping("/api/v1/claims")
-@Tag(name = "Claims Workflow", description = "FR5-FR7 — Claim submission, multi-stage state machine & settlements")
+@Tag(name = "Claims", description = "Claim submission, review, approval, and rejection workflow")
 public class ClaimController {
 
     private final ClaimWorkflowJpaService claimService;
@@ -31,7 +31,7 @@ public class ClaimController {
     @PostMapping
     @Operation(summary = "Submit an insurance claim against an active policy")
     @ApiResponse(responseCode = "201", description = "Claim submitted")
-    @ApiResponse(responseCode = "422", description = "Coverage limit or incident date validation failed")
+    @ApiResponse(responseCode = "422", description = "Coverage limit, policy status, or incident date validation failed")
     public ResponseEntity<ClaimResponse> submitClaim(@Valid @RequestBody SubmitClaimRequest request)
             throws CoverageLimitExceededException {
         ClaimResponse created = claimService.submitClaim(request);
@@ -51,44 +51,50 @@ public class ClaimController {
         return claimService.listClaims(status, pageable);
     }
 
-    @GetMapping("/{claimNumber}")
-    @Operation(summary = "Get real-time claim status and decision remarks")
-    public ClaimResponse getClaim(@PathVariable String claimNumber) {
-        return claimService.getClaim(claimNumber);
+    @GetMapping("/{claimIdOrNumber}")
+    @Operation(summary = "Get claim details and status by ID or claim number")
+    public ClaimResponse getClaim(@PathVariable String claimIdOrNumber) {
+        return claimService.getClaim(claimIdOrNumber);
     }
 
-    @PatchMapping("/{claimNumber}/stage")
-    @Operation(summary = "Transition claim across valid ClaimStatus workflow stages")
-    public ClaimResponse transitionStage(
-            @PathVariable String claimNumber,
-            @Valid @RequestBody ClaimStageRequest request
+    @GetMapping("/policy/{policyIdOrNumber}")
+    @Operation(summary = "List claims submitted against a specific policy ID or policy number")
+    public Page<ClaimResponse> listClaimsByPolicy(
+            @PathVariable String policyIdOrNumber,
+            @PageableDefault(size = 10, sort = "createdAt") Pageable pageable
     ) {
-        return claimService.transitionStage(claimNumber, request);
+        return claimService.listClaimsByPolicy(policyIdOrNumber, pageable);
     }
 
-    @PostMapping("/{claimNumber}/approve")
-    @Operation(summary = "Approve full or partial claim amount and deduct remaining policy coverage")
+    @PatchMapping("/{claimIdOrNumber}/review")
+    @Operation(summary = "Move a SUBMITTED claim to UNDER_REVIEW")
+    public ClaimResponse reviewClaim(@PathVariable String claimIdOrNumber) {
+        return claimService.moveToUnderReview(claimIdOrNumber);
+    }
+
+    @RequestMapping(value = "/{claimIdOrNumber}/approve", method = {RequestMethod.POST, RequestMethod.PATCH})
+    @Operation(summary = "Approve an UNDER_REVIEW claim and deduct remaining policy coverage")
     public ClaimResponse approveClaim(
-            @PathVariable String claimNumber,
-            @Valid @RequestBody ClaimDecisionRequest request
+            @PathVariable String claimIdOrNumber,
+            @Valid @RequestBody ApproveClaimRequest request
     ) throws CoverageLimitExceededException {
-        return claimService.approveClaim(claimNumber, request);
+        return claimService.approveClaim(claimIdOrNumber, request);
     }
 
-    @PostMapping("/{claimNumber}/reject")
-    @Operation(summary = "Reject a claim with a mandatory decision reason")
+    @RequestMapping(value = "/{claimIdOrNumber}/reject", method = {RequestMethod.POST, RequestMethod.PATCH})
+    @Operation(summary = "Reject a SUBMITTED or UNDER_REVIEW claim with a mandatory reason")
     public ClaimResponse rejectClaim(
-            @PathVariable String claimNumber,
-            @Valid @RequestBody ClaimDecisionRequest request
+            @PathVariable String claimIdOrNumber,
+            @Valid @RequestBody RejectClaimRequest request
     ) {
-        return claimService.rejectClaim(claimNumber, request);
+        return claimService.rejectClaim(claimIdOrNumber, request);
     }
 
-    @PostMapping("/{claimNumber}/settle")
-    @Operation(summary = "Authorize duplicate-free settlement payout for an approved claim")
+    @PostMapping("/{claimIdOrNumber}/settle")
+    @Operation(summary = "Settle an APPROVED claim (also available via POST /api/v1/settlements/{claimIdOrNumber})")
     @ApiResponse(responseCode = "200", description = "Settlement executed")
     @ApiResponse(responseCode = "409", description = "Claim already settled")
-    public SettlementResponse settleClaim(@PathVariable String claimNumber) {
-        return claimService.settleClaim(claimNumber);
+    public SettlementResponse settleClaim(@PathVariable String claimIdOrNumber) {
+        return claimService.settleClaim(claimIdOrNumber);
     }
 }

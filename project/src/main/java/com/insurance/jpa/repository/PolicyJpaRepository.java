@@ -15,9 +15,24 @@ public interface PolicyJpaRepository extends JpaRepository<PolicyEntity, Long> {
     @Query("SELECT p FROM PolicyEntity p JOIN FETCH p.customer JOIN FETCH p.product WHERE p.policyNumber = :policyNumber")
     Optional<PolicyEntity> findByPolicyNumberWithDetails(@Param("policyNumber") String policyNumber);
 
+    @Query("SELECT p FROM PolicyEntity p JOIN FETCH p.customer JOIN FETCH p.product WHERE p.id = :id")
+    Optional<PolicyEntity> findByIdWithDetails(@Param("id") Long id);
+
+    @Query(value = "SELECT p FROM PolicyEntity p JOIN FETCH p.customer JOIN FETCH p.product",
+           countQuery = "SELECT COUNT(p) FROM PolicyEntity p")
+    Page<PolicyEntity> findAllWithDetails(Pageable pageable);
+
     Optional<PolicyEntity> findByPolicyNumber(String policyNumber);
 
+    boolean existsByPolicyNumber(String policyNumber);
+
     boolean existsByQuote_QuoteCode(String quoteCode);
+
+    boolean existsByQuote_Id(Long quoteId);
+
+    boolean existsByCustomer_Id(Long customerId);
+
+    boolean existsByProduct_Id(Long productId);
 
     @Query(value = "SELECT p FROM PolicyEntity p JOIN FETCH p.customer JOIN FETCH p.product WHERE p.customer.id = :customerId",
            countQuery = "SELECT COUNT(p) FROM PolicyEntity p WHERE p.customer.id = :customerId")

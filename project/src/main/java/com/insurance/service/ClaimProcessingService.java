@@ -131,7 +131,7 @@ public class ClaimProcessingService {
     }
 
     /**
-     * FR6: Transitions a submitted claim through verification -> assessment -> pending decision.
+     * FR6: Transitions a submitted claim to UNDER_REVIEW and records assessment notes.
      */
     public InsuranceClaim verifyAndAssessClaim(
             User reviewer,
@@ -144,31 +144,13 @@ public class ClaimProcessingService {
         InsuranceClaim claim = getClaimOrThrow(claimNumber);
 
         if (claim.getStatus() == ClaimStatus.SUBMITTED) {
-            claim.transitionTo(ClaimStatus.UNDER_VERIFICATION);
+            claim.transitionTo(ClaimStatus.UNDER_REVIEW);
         }
-        if (claim.getStatus() == ClaimStatus.MORE_INFO_REQUIRED) {
-            claim.transitionTo(ClaimStatus.UNDER_VERIFICATION);
-        }
-        claim.transitionTo(ClaimStatus.UNDER_ASSESSMENT);
 
         String assessmentId = "ASM-" + (++assessmentSequence);
         ClaimAssessment assessment = new ClaimAssessment(
                 assessmentId, claim.getClaimNumber(), assessedAmount, deductibleAmount, assessmentNotes);
         claim.recordAssessment(assessment);
-        claim.transitionTo(ClaimStatus.PENDING_DECISION);
-        return claim;
-    }
-
-    /**
-     * FR6: Allows a Claims Officer to request additional documents during verification.
-     */
-    public InsuranceClaim requestMoreInfo(User reviewer, String claimNumber) {
-        enforceClaimsOfficerOrAdmin(reviewer);
-        InsuranceClaim claim = getClaimOrThrow(claimNumber);
-        if (claim.getStatus() == ClaimStatus.SUBMITTED) {
-            claim.transitionTo(ClaimStatus.UNDER_VERIFICATION);
-        }
-        claim.transitionTo(ClaimStatus.MORE_INFO_REQUIRED);
         return claim;
     }
 
@@ -244,22 +226,13 @@ public class ClaimProcessingService {
             throw new IllegalArgumentException("A rejection reason is mandatory");
         }
         InsuranceClaim claim = getClaimOrThrow(claimNumber);
-        if (claim.getStatus() == ClaimStatus.SUBMITTED) {
-            claim.transitionTo(ClaimStatus.UNDER_VERIFICATION);
-        }
-        if (claim.getStatus() == ClaimStatus.UNDER_VERIFICATION) {
-            claim.transitionTo(ClaimStatus.UNDER_ASSESSMENT);
-        }
-        if (claim.getStatus() == ClaimStatus.UNDER_ASSESSMENT) {
-            claim.transitionTo(ClaimStatus.PENDING_DECISION);
-        }
         claim.reject(reason);
         reviewQueue.remove(claim);
         return claim;
     }
 
     /**
-     * FR8: Settles an APPROVED or PARTIALLY_APPROVED claim once and generates a unique payment reference.
+     * FR8: Settles an APPROVED claim once and generates a unique payment reference.
      */
     public Settlement settleClaim(
             String settlementId,
@@ -273,9 +246,9 @@ public class ClaimProcessingService {
         if (settledClaimNumbers.contains(claimNumber) || claim.getStatus() == ClaimStatus.SETTLED) {
             throw new DuplicateEntityException("Claim is already settled: " + claimNumber);
         }
-        if (claim.getStatus() != ClaimStatus.APPROVED && claim.getStatus() != ClaimStatus.PARTIALLY_APPROVED) {
+        if (claim.getStatus() != ClaimStatus.APPROVED) {
             throw new InvalidClaimStatusTransitionException(
-                    "Only APPROVED or PARTIALLY_APPROVED claims can be settled; current status: " + claim.getStatus(),
+                    "Only APPROVED claims can be settled; current status: " + claim.getStatus(),
                     claim.getStatus(),
                     ClaimStatus.SETTLED
             );

@@ -31,6 +31,11 @@ public class ProductCatalogJpaService {
     }
 
     @Transactional(readOnly = true)
+    public ProductResponse getByIdOrCode(String idOrCode) {
+        return toResponse(findEntityOrThrow(idOrCode));
+    }
+
+    @Transactional(readOnly = true)
     public ProductResponse getByCode(String productCode) {
         return toResponse(findEntityOrThrow(productCode));
     }
@@ -90,9 +95,15 @@ public class ProductCatalogJpaService {
         entity.setActive(false);
     }
 
-    public ProductEntity findEntityOrThrow(String productCode) {
-        return productRepository.findByProductCodeIgnoreCase(productCode.strip())
-                .orElseThrow(() -> new PolicyNotFoundException("Insurance product not found: " + productCode));
+    public ProductEntity findEntityOrThrow(String idOrCode) {
+        String key = idOrCode.strip();
+        if (key.chars().allMatch(Character::isDigit) && !key.isEmpty()) {
+            return productRepository.findById(Long.parseLong(key))
+                    .or(() -> productRepository.findByProductCodeIgnoreCase(key))
+                    .orElseThrow(() -> new PolicyNotFoundException("Insurance product not found: " + idOrCode));
+        }
+        return productRepository.findByProductCodeIgnoreCase(key)
+                .orElseThrow(() -> new PolicyNotFoundException("Insurance product not found: " + idOrCode));
     }
 
     private ProductResponse toResponse(ProductEntity e) {

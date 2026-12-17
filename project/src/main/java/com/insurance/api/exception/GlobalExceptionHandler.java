@@ -1,15 +1,20 @@
 package com.insurance.api.exception;
 
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.insurance.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.net.URI;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -36,14 +41,38 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ProblemDetail handleUnreadableBody(HttpMessageNotReadableException ex, HttpServletRequest request) {
+        String detail = "Malformed JSON request body or invalid field format";
+        if (ex.getCause() instanceof InvalidFormatException invalidFormat && invalidFormat.getTargetType().isEnum()) {
+            String fieldName = invalidFormat.getPath().isEmpty()
+                    ? "value"
+                    : invalidFormat.getPath().get(invalidFormat.getPath().size() - 1).getFieldName();
+            detail = String.format("Invalid value '%s' for '%s'. Allowed values: %s",
+                    invalidFormat.getValue(),
+                    fieldName,
+                    Arrays.toString(invalidFormat.getTargetType().getEnumConstants()));
+        }
+        return buildProblem(HttpStatus.BAD_REQUEST, "Invalid Request Body", "bad-request", detail, request);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ProblemDetail handleTypeMismatch(MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
+        String detail = String.format("Invalid value '%s' for parameter '%s'", ex.getValue(), ex.getName());
+        return buildProblem(HttpStatus.BAD_REQUEST, "Invalid Parameter", "bad-request", detail, request);
+    }
+
     @ExceptionHandler({PolicyNotFoundException.class, ClaimNotFoundException.class})
     public ProblemDetail handleNotFound(RuntimeException ex, HttpServletRequest request) {
         return buildProblem(HttpStatus.NOT_FOUND, "Resource Not Found", "not-found", ex.getMessage(), request);
     }
 
-    @ExceptionHandler(DuplicateEntityException.class)
-    public ProblemDetail handleConflict(DuplicateEntityException ex, HttpServletRequest request) {
-        return buildProblem(HttpStatus.CONFLICT, "Duplicate Resource", "conflict", ex.getMessage(), request);
+    @ExceptionHandler({DuplicateEntityException.class, DataIntegrityViolationException.class})
+    public ProblemDetail handleConflict(Exception ex, HttpServletRequest request) {
+        String message = ex instanceof DataIntegrityViolationException
+                ? "Database constraint violation: duplicate or referenced record"
+                : ex.getMessage();
+        return buildProblem(HttpStatus.CONFLICT, "Duplicate Resource", "conflict", message, request);
     }
 
     @ExceptionHandler(UnauthorizedOfficerActionException.class)
@@ -52,6 +81,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler({
+            BusinessRuleException.class,
             CoverageLimitExceededException.class,
             InvalidClaimStatusTransitionException.class,
             IllegalArgumentException.class

@@ -107,10 +107,7 @@ public class InsuranceClaim extends BaseEntity implements Comparable<InsuranceCl
         if (reason == null || reason.isBlank()) {
             throw new IllegalArgumentException("Approval decision reason is mandatory");
         }
-        ClaimStatus target = Double.compare(approvedAmount, claimAmount) == 0
-                ? ClaimStatus.APPROVED
-                : ClaimStatus.PARTIALLY_APPROVED;
-        transitionTo(target);
+        transitionTo(ClaimStatus.APPROVED);
         this.approvedAmount = approvedAmount;
         this.decisionReason = reason.trim();
     }

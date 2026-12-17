@@ -10,6 +10,4 @@ public interface CustomerJpaRepository extends JpaRepository<CustomerEntity, Lon
     Optional<CustomerEntity> findByEmailIgnoreCase(String email);
 
     boolean existsByEmailIgnoreCase(String email);
-
-    boolean existsByGovernmentId(String governmentId);
 }

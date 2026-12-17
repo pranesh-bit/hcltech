@@ -41,19 +41,8 @@ public final class InsuranceModernApiService {
 
         return switch (claim.getStatus()) {
             case SUBMITTED -> new ClaimWorkflowState.Submitted(claim.getClaimNumber(), requested);
-            case UNDER_VERIFICATION -> new ClaimWorkflowState.UnderVerification(claim.getClaimNumber(), officer);
-            case MORE_INFO_REQUIRED -> new ClaimWorkflowState.MoreInfoRequired(
-                    claim.getClaimNumber(), "Additional incident verification documents requested");
-            case UNDER_ASSESSMENT -> new ClaimWorkflowState.UnderAssessment(claim.getClaimNumber(), officer);
-            case PENDING_DECISION -> {
-                double eligible = claim.getAssessment() != null
-                        ? claim.getAssessment().getNetEligibleAmount()
-                        : claim.getClaimAmount();
-                yield new ClaimWorkflowState.PendingDecision(claim.getClaimNumber(), BigDecimal.valueOf(eligible));
-            }
+            case UNDER_REVIEW -> new ClaimWorkflowState.UnderReview(claim.getClaimNumber(), officer);
             case APPROVED -> new ClaimWorkflowState.Approved(claim.getClaimNumber(), approved, officer);
-            case PARTIALLY_APPROVED -> new ClaimWorkflowState.PartiallyApproved(
-                    claim.getClaimNumber(), requested, approved, claim.getDecisionReason());
             case REJECTED -> new ClaimWorkflowState.Rejected(
                     claim.getClaimNumber(),
                     claim.getDecisionReason().isBlank() ? "Rejected per policy terms" : claim.getDecisionReason());
@@ -70,26 +59,14 @@ public final class InsuranceModernApiService {
     public static String summarizeClaimState(ClaimWorkflowState state) {
         return switch (state) {
             case ClaimWorkflowState.Submitted s ->
-                    "Claim %s submitted for INR %s — awaiting verification"
+                    "Claim %s submitted for INR %s — awaiting review"
                             .formatted(s.claimNumber(), s.requestedAmount());
-            case ClaimWorkflowState.UnderVerification uv ->
-                    "Claim %s is under verification by %s"
-                            .formatted(uv.claimNumber(), uv.officerName());
-            case ClaimWorkflowState.MoreInfoRequired mi ->
-                    "Claim %s requires more info — %s"
-                            .formatted(mi.claimNumber(), mi.missingDocumentsNote());
-            case ClaimWorkflowState.UnderAssessment ua ->
-                    "Claim %s is under damage assessment by %s"
-                            .formatted(ua.claimNumber(), ua.officerName());
-            case ClaimWorkflowState.PendingDecision pd ->
-                    "Claim %s is pending final decision (Net Eligible: INR %s)"
-                            .formatted(pd.claimNumber(), pd.eligibleAmount());
+            case ClaimWorkflowState.UnderReview ur ->
+                    "Claim %s is under review by %s"
+                            .formatted(ur.claimNumber(), ur.officerName());
             case ClaimWorkflowState.Approved a ->
                     "Claim %s APPROVED for INR %s by %s — ready for settlement"
                             .formatted(a.claimNumber(), a.approvedAmount(), a.officerName());
-            case ClaimWorkflowState.PartiallyApproved p ->
-                    "Claim %s PARTIALLY APPROVED for INR %s (of INR %s) — %s"
-                            .formatted(p.claimNumber(), p.approvedAmount(), p.requestedAmount(), p.note());
             case ClaimWorkflowState.Rejected r ->
                     "Claim %s REJECTED — Reason: %s"
                             .formatted(r.claimNumber(), r.rejectionReason());
@@ -102,12 +79,8 @@ public final class InsuranceModernApiService {
     public static boolean canProceedToSettlement(ClaimWorkflowState state) {
         return switch (state) {
             case ClaimWorkflowState.Approved a -> true;
-            case ClaimWorkflowState.PartiallyApproved p -> true;
             case ClaimWorkflowState.Submitted s -> false;
-            case ClaimWorkflowState.UnderVerification uv -> false;
-            case ClaimWorkflowState.MoreInfoRequired mi -> false;
-            case ClaimWorkflowState.UnderAssessment ua -> false;
-            case ClaimWorkflowState.PendingDecision pd -> false;
+            case ClaimWorkflowState.UnderReview ur -> false;
             case ClaimWorkflowState.Rejected rej -> false;
             case ClaimWorkflowState.Settled st -> false;
         };

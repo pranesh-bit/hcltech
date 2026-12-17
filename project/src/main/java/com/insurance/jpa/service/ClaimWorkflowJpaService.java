@@ -10,7 +10,9 @@ import com.insurance.jpa.entity.SettlementEntity;
 import com.insurance.jpa.repository.ClaimJpaRepository;
 import com.insurance.jpa.repository.PolicyJpaRepository;
 import com.insurance.jpa.repository.SettlementJpaRepository;
+import com.insurance.model.ClaimPriority;
 import com.insurance.model.ClaimStatus;
+import com.insurance.model.PolicyStatus;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,8 +26,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Coordinates Claim lifecycle (SUBMITTED -> UNDER_REVIEW -> APPROVED/REJECTED -> SETTLED)
+ * and Settlement payouts for the MVP monolith.
+ */
 @Service
 public class ClaimWorkflowJpaService {
+
+    private static final List<ClaimStatus> APPROVED_OR_SETTLED =
+            List.of(ClaimStatus.APPROVED, ClaimStatus.SETTLED);
 
     private final PolicyJpaRepository policyRepository;
     private final ClaimJpaRepository claimRepository;
@@ -46,37 +55,45 @@ public class ClaimWorkflowJpaService {
 
     @Transactional(rollbackFor = Exception.class)
     public ClaimResponse submitClaim(SubmitClaimRequest request) throws CoverageLimitExceededException {
-        PolicyEntity policy = policyRepository.findByPolicyNumberWithDetails(request.policyNumber().strip())
-                .orElseThrow(() -> new PolicyNotFoundException("Policy not found: " + request.policyNumber()));
+        PolicyEntity policy = findPolicyOrThrow(request.policyNumber());
 
-        if (request.claimAmount().doubleValue() < InsuranceConstants.MINIMUM_CLAIM_AMOUNT) {
-            throw new IllegalArgumentException(String.format(
-                    "Claim amount must be at least INR %.2f", InsuranceConstants.MINIMUM_CLAIM_AMOUNT));
+        if (request.claimAmount() == null || request.claimAmount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Claim amount must be greater than zero");
         }
-
+        if (policy.getStatus() != PolicyStatus.ACTIVE) {
+            throw new BusinessRuleException(String.format(
+                    "Claims can only be submitted against ACTIVE policies; policy %s is %s",
+                    policy.getPolicyNumber(), policy.getStatus()));
+        }
         if (!policy.isActiveOn(request.incidentDate())) {
-            throw new InvalidClaimStatusTransitionException(String.format(
-                    "Policy %s is not ACTIVE on incident date %s", policy.getPolicyNumber(), request.incidentDate()));
+            throw new BusinessRuleException(String.format(
+                    "Incident date %s falls outside policy %s period (%s to %s)",
+                    request.incidentDate(), policy.getPolicyNumber(), policy.getStartDate(), policy.getEndDate()));
         }
 
-        if (request.claimAmount().compareTo(policy.getRemainingCoverage()) > 0) {
+        BigDecimal remainingCoverage = calculateRemainingCoverage(policy);
+        if (request.claimAmount().compareTo(remainingCoverage) > 0) {
             throw new CoverageLimitExceededException(
                     String.format("Requested claim INR %s exceeds remaining coverage INR %s for policy %s",
-                            request.claimAmount(), policy.getRemainingCoverage(), policy.getPolicyNumber()),
+                            request.claimAmount(), remainingCoverage, policy.getPolicyNumber()),
                     policy.getPolicyNumber(),
                     request.claimAmount().doubleValue(),
-                    policy.getRemainingCoverage().doubleValue()
+                    remainingCoverage.doubleValue()
             );
         }
 
-        String claimNumber = tokenGeneratorProvider.getObject().nextCode(InsuranceConstants.CLAIM_PREFIX);
+        ClaimPriority priority = request.priority() != null ? request.priority() : ClaimPriority.NORMAL;
+        String claimNumber;
+        do {
+            claimNumber = tokenGeneratorProvider.getObject().nextCode(InsuranceConstants.CLAIM_PREFIX);
+        } while (claimRepository.existsByClaimNumber(claimNumber));
         ClaimEntity claim = new ClaimEntity(
                 claimNumber,
                 policy,
                 request.claimAmount(),
                 request.description().strip(),
                 request.incidentDate(),
-                request.priority()
+                priority
         );
         return toClaimResponse(claimRepository.save(claim));
     }
@@ -90,76 +107,77 @@ public class ClaimWorkflowJpaService {
     }
 
     @Transactional(readOnly = true)
-    public ClaimResponse getClaim(String claimNumber) {
-        return toClaimResponse(findClaimOrThrow(claimNumber));
+    public Page<ClaimResponse> listClaimsByPolicy(String policyIdOrNumber, Pageable pageable) {
+        PolicyEntity policy = findPolicyOrThrow(policyIdOrNumber);
+        return claimRepository.findByPolicyIdWithDetails(policy.getId(), pageable)
+                .map(this::toClaimResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public ClaimResponse getClaim(String claimIdOrNumber) {
+        return toClaimResponse(findClaimOrThrow(claimIdOrNumber));
     }
 
     @Transactional
-    public ClaimResponse transitionStage(String claimNumber, ClaimStageRequest request) {
-        ClaimEntity claim = findClaimOrThrow(claimNumber);
-        ClaimStatus current = claim.getStatus();
-        ClaimStatus target = request.targetStatus();
-        if (!current.canTransitionTo(target)) {
+    public ClaimResponse moveToUnderReview(String claimIdOrNumber) {
+        ClaimEntity claim = findClaimOrThrow(claimIdOrNumber);
+        if (!claim.getStatus().canTransitionTo(ClaimStatus.UNDER_REVIEW)) {
             throw new InvalidClaimStatusTransitionException(
-                    String.format("Illegal claim transition from %s to %s for %s", current, target, claimNumber),
-                    current,
-                    target
+                    String.format("Only SUBMITTED claims can move to UNDER_REVIEW; current status: %s",
+                            claim.getStatus()),
+                    claim.getStatus(),
+                    ClaimStatus.UNDER_REVIEW
             );
         }
-        claim.setStatus(target);
-        if (request.remarks() != null && !request.remarks().isBlank()) {
-            claim.setDecisionReason(request.remarks().strip());
-        }
+        claim.setStatus(ClaimStatus.UNDER_REVIEW);
         return toClaimResponse(claim);
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public ClaimResponse approveClaim(String claimNumber, ClaimDecisionRequest request)
+    public ClaimResponse approveClaim(String claimIdOrNumber, ApproveClaimRequest request)
             throws CoverageLimitExceededException {
-        ClaimEntity claim = findClaimOrThrow(claimNumber);
+        ClaimEntity claim = findClaimOrThrow(claimIdOrNumber);
         if (request.approvedAmount() == null || request.approvedAmount().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Approved amount must be positive");
+            throw new IllegalArgumentException("Approved amount must be greater than zero");
         }
         if (request.approvedAmount().compareTo(claim.getClaimAmount()) > 0) {
-            throw new IllegalArgumentException("Approved amount cannot exceed claimed amount");
+            throw new IllegalArgumentException("Approved amount cannot exceed requested claim amount");
         }
-
-        ClaimStatus target = request.approvedAmount().compareTo(claim.getClaimAmount()) == 0
-                ? ClaimStatus.APPROVED
-                : ClaimStatus.PARTIALLY_APPROVED;
-        if (!claim.getStatus().canTransitionTo(target)) {
+        if (!claim.getStatus().canTransitionTo(ClaimStatus.APPROVED)) {
             throw new InvalidClaimStatusTransitionException(
-                    String.format("Claim %s must be at PENDING_DECISION before approval; current status: %s",
-                            claimNumber, claim.getStatus()),
+                    String.format("Only UNDER_REVIEW claims can be approved; current status: %s",
+                            claim.getStatus()),
                     claim.getStatus(),
-                    target
+                    ClaimStatus.APPROVED
             );
         }
 
         PolicyEntity policy = claim.getPolicy();
-        if (request.approvedAmount().compareTo(policy.getRemainingCoverage()) > 0) {
+        BigDecimal remainingCoverage = calculateRemainingCoverage(policy);
+        if (request.approvedAmount().compareTo(remainingCoverage) > 0) {
             throw new CoverageLimitExceededException(
                     String.format("Approved amount INR %s exceeds remaining coverage INR %s for policy %s",
-                            request.approvedAmount(), policy.getRemainingCoverage(), policy.getPolicyNumber()),
+                            request.approvedAmount(), remainingCoverage, policy.getPolicyNumber()),
                     policy.getPolicyNumber(),
                     request.approvedAmount().doubleValue(),
-                    policy.getRemainingCoverage().doubleValue()
+                    remainingCoverage.doubleValue()
             );
         }
 
-        policy.setRemainingCoverage(policy.getRemainingCoverage().subtract(request.approvedAmount()));
+        policy.setRemainingCoverage(remainingCoverage.subtract(request.approvedAmount()));
         claim.setApprovedAmount(request.approvedAmount());
         claim.setDecisionReason(request.reason().strip());
-        claim.setStatus(target);
+        claim.setStatus(ClaimStatus.APPROVED);
         return toClaimResponse(claim);
     }
 
     @Transactional
-    public ClaimResponse rejectClaim(String claimNumber, ClaimDecisionRequest request) {
-        ClaimEntity claim = findClaimOrThrow(claimNumber);
+    public ClaimResponse rejectClaim(String claimIdOrNumber, RejectClaimRequest request) {
+        ClaimEntity claim = findClaimOrThrow(claimIdOrNumber);
         if (!claim.getStatus().canTransitionTo(ClaimStatus.REJECTED)) {
             throw new InvalidClaimStatusTransitionException(
-                    String.format("Illegal transition from %s to REJECTED for %s", claim.getStatus(), claimNumber),
+                    String.format("Illegal transition from %s to REJECTED for %s",
+                            claim.getStatus(), claim.getClaimNumber()),
                     claim.getStatus(),
                     ClaimStatus.REJECTED
             );
@@ -171,31 +189,49 @@ public class ClaimWorkflowJpaService {
     }
 
     @Transactional
-    public SettlementResponse settleClaim(String claimNumber) {
-        ClaimEntity claim = findClaimOrThrow(claimNumber);
-        if (settlementRepository.existsByClaim_ClaimNumber(claimNumber) || claim.getStatus() == ClaimStatus.SETTLED) {
-            throw new DuplicateEntityException("Claim is already settled: " + claimNumber);
+    public SettlementResponse settleClaim(String claimIdOrNumber) {
+        ClaimEntity claim = findClaimOrThrow(claimIdOrNumber);
+        if (settlementRepository.existsByClaim_Id(claim.getId()) || claim.getStatus() == ClaimStatus.SETTLED) {
+            throw new DuplicateEntityException("Claim is already settled: " + claim.getClaimNumber());
         }
         if (!claim.getStatus().canTransitionTo(ClaimStatus.SETTLED)) {
             throw new InvalidClaimStatusTransitionException(
-                    String.format("Only APPROVED or PARTIALLY_APPROVED claims can be settled; current status: %s", claim.getStatus()),
+                    String.format("Only APPROVED claims can be settled; current status: %s", claim.getStatus()),
                     claim.getStatus(),
                     ClaimStatus.SETTLED
             );
         }
 
-        String paymentReference = tokenGeneratorProvider.getObject().nextCode(InsuranceConstants.SETTLEMENT_PREFIX + "-PAY");
+        String paymentReference;
+        do {
+            paymentReference = tokenGeneratorProvider.getObject().nextCode(InsuranceConstants.SETTLEMENT_PREFIX + "-PAY");
+        } while (settlementRepository.existsByPaymentReference(paymentReference));
         SettlementEntity saved = settlementRepository.save(
                 new SettlementEntity(claim, claim.getApprovedAmount(), paymentReference));
         claim.setStatus(ClaimStatus.SETTLED);
-        return new SettlementResponse(
-                saved.getId(),
-                claim.getClaimNumber(),
-                saved.getAmountPaid(),
-                saved.getPaymentReference(),
-                saved.getPaymentDate(),
-                saved.getStatus()
-        );
+        return toSettlementResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<SettlementResponse> listSettlements() {
+        return settlementRepository.findAllWithClaimOrderByPaymentDateDesc().stream()
+                .map(this::toSettlementResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public SettlementResponse getSettlement(Long settlementId) {
+        SettlementEntity settlement = settlementRepository.findByIdWithClaim(settlementId)
+                .orElseThrow(() -> new ClaimNotFoundException("Settlement not found: " + settlementId));
+        return toSettlementResponse(settlement);
+    }
+
+    @Transactional(readOnly = true)
+    public SettlementResponse getSettlementByClaim(String claimIdOrNumber) {
+        ClaimEntity claim = findClaimOrThrow(claimIdOrNumber);
+        SettlementEntity settlement = settlementRepository.findByClaimIdWithClaim(claim.getId())
+                .orElseThrow(() -> new ClaimNotFoundException("Settlement not found for claim: " + claimIdOrNumber));
+        return toSettlementResponse(settlement);
     }
 
     @Transactional(readOnly = true)
@@ -232,9 +268,35 @@ public class ClaimWorkflowJpaService {
                 .toList();
     }
 
-    private ClaimEntity findClaimOrThrow(String claimNumber) {
-        return claimRepository.findByClaimNumberWithPolicy(claimNumber.strip())
-                .orElseThrow(() -> new ClaimNotFoundException("Claim not found: " + claimNumber));
+    private BigDecimal calculateRemainingCoverage(PolicyEntity policy) {
+        BigDecimal totalApproved = claimRepository.sumApprovedAmountsByPolicyId(policy.getId(), APPROVED_OR_SETTLED);
+        return policy.getSumInsured().subtract(totalApproved != null ? totalApproved : BigDecimal.ZERO);
+    }
+
+    private PolicyEntity findPolicyOrThrow(String policyIdOrNumber) {
+        String key = policyIdOrNumber.strip();
+        if (isDigits(key)) {
+            return policyRepository.findByIdWithDetails(Long.parseLong(key))
+                    .or(() -> policyRepository.findByPolicyNumberWithDetails(key))
+                    .orElseThrow(() -> new PolicyNotFoundException("Policy not found: " + policyIdOrNumber));
+        }
+        return policyRepository.findByPolicyNumberWithDetails(key)
+                .orElseThrow(() -> new PolicyNotFoundException("Policy not found: " + policyIdOrNumber));
+    }
+
+    private ClaimEntity findClaimOrThrow(String claimIdOrNumber) {
+        String key = claimIdOrNumber.strip();
+        if (isDigits(key)) {
+            return claimRepository.findByIdWithPolicy(Long.parseLong(key))
+                    .or(() -> claimRepository.findByClaimNumberWithPolicy(key))
+                    .orElseThrow(() -> new ClaimNotFoundException("Claim not found: " + claimIdOrNumber));
+        }
+        return claimRepository.findByClaimNumberWithPolicy(key)
+                .orElseThrow(() -> new ClaimNotFoundException("Claim not found: " + claimIdOrNumber));
+    }
+
+    private boolean isDigits(String value) {
+        return !value.isEmpty() && value.chars().allMatch(Character::isDigit);
     }
 
     private ClaimResponse toClaimResponse(ClaimEntity c) {
@@ -251,6 +313,17 @@ public class ClaimWorkflowJpaService {
                 c.getStatus(),
                 c.getDecisionReason(),
                 c.getCreatedAt()
+        );
+    }
+
+    private SettlementResponse toSettlementResponse(SettlementEntity s) {
+        return new SettlementResponse(
+                s.getId(),
+                s.getClaim().getClaimNumber(),
+                s.getAmountPaid(),
+                s.getPaymentReference(),
+                s.getPaymentDate(),
+                s.getStatus()
         );
     }
 }

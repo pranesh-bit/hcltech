@@ -29,7 +29,7 @@ public class SettlementEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
-    private SettlementStatus status = SettlementStatus.SUCCESS;
+    private SettlementStatus status = SettlementStatus.COMPLETED;
 
     protected SettlementEntity() {}
 
