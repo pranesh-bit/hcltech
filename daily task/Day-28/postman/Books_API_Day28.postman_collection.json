@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "d28b00k5-1111-4444-8888-202612170028",
+    "name": "Day 28 - Books REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8086" },
+    { "key": "createdBookId", "value": "4" }
+  ],
+  "item": [
+    {
+      "name": "1. List All Books",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/books"
+      }
+    },
+    {
+      "name": "2. Search Books by Author & Availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/books?author=Bloch&available=true"
+      }
+    },
+    {
+      "name": "3. Create Book (201 + Location)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('Location header is present', () => pm.response.to.have.header('Location'));",
+              "pm.collectionVariables.set('createdBookId', pm.response.json().id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isbn\": \"978-0596009205\",\n  \"title\": \"Head First Java\",\n  \"author\": \"Kathy Sierra\",\n  \"publicationYear\": 2022,\n  \"available\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/books"
+      }
+    },
+    {
+      "name": "4. Get Book By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/books/{{createdBookId}}"
+      }
+    },
+    {
+      "name": "5. Replace Book (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isbn\": \"978-0596009205\",\n  \"title\": \"Head First Java (3rd Edition)\",\n  \"author\": \"Kathy Sierra & Bert Bates\",\n  \"publicationYear\": 2023,\n  \"available\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/books/{{createdBookId}}"
+      }
+    },
+    {
+      "name": "6. Partial Update Book (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"available\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/books/{{createdBookId}}"
+      }
+    },
+    {
+      "name": "7. Delete Book (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/books/{{createdBookId}}"
+      }
+    }
+  ]
+}
