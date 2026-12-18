@@ -1,0 +1,56 @@
+{
+  "info": {
+    "_postman_id": "d29b00k5-2222-4444-8888-202612180029",
+    "name": "Day 29 - Books API Part 2 (Content Negotiation, PATCH, Nested)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8087" }
+  ],
+  "item": [
+    {
+      "name": "1. Get Books as JSON (Accept: application/json)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/books"
+      }
+    },
+    {
+      "name": "2. Get Book 1 as XML (Accept: application/xml)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/xml" }],
+        "url": "{{baseUrl}}/api/v1/books/1"
+      }
+    },
+    {
+      "name": "3. Partial Update Book 4 (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"available\": true\n}" },
+        "url": "{{baseUrl}}/api/v1/books/4"
+      }
+    },
+    {
+      "name": "4. Nested Resource - Get Books by Author 1",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/authors/1/books"
+      }
+    },
+    {
+      "name": "5. Nested Resource as XML - Author 1 Books",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/xml" }],
+        "url": "{{baseUrl}}/api/v1/authors/1/books"
+      }
+    }
+  ]
+}
