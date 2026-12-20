@@ -1,0 +1,266 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "Day 31 â Books Catalog OpenAPI 3.0",
+    "description" : "Code-first OpenAPI 3.0 specification with DTO examples and ProblemDetail error responses.",
+    "contact" : {
+      "name" : "Pranesh",
+      "email" : "pranesh@example.com"
+    },
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "http://localhost",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "name" : "Books Catalog",
+    "description" : "OpenAPI-documented Books CRUD endpoints with examples & ProblemDetail errors"
+  } ],
+  "paths" : {
+    "/api/v1/books" : {
+      "get" : {
+        "tags" : [ "Books Catalog" ],
+        "summary" : "List all books",
+        "description" : "Returns all catalog books sorted by ID.",
+        "operationId" : "listBooks",
+        "responses" : {
+          "200" : {
+            "description" : "Books retrieved successfully",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/BookResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Books Catalog" ],
+        "summary" : "Create a new book",
+        "description" : "Validates request payload and rejects duplicate ISBNs.",
+        "operationId" : "createBook",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateBookRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Book created with Location header",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "Duplicate ISBN conflict",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bean validation failure",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/books/{id}" : {
+      "get" : {
+        "tags" : [ "Books Catalog" ],
+        "summary" : "Get a book by ID",
+        "operationId" : "getBook",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Numeric book ID",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "example" : 1
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Book not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "200" : {
+            "description" : "Book found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Books Catalog" ],
+        "summary" : "Delete a book by ID",
+        "operationId" : "deleteBook",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Book not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "204" : {
+            "description" : "Book deleted"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "CreateBookRequest" : {
+        "required" : [ "author", "isbn", "price", "title" ],
+        "type" : "object",
+        "properties" : {
+          "isbn" : {
+            "pattern" : "^97[89]-\\d{10}$",
+            "type" : "string",
+            "description" : "Unique ISBN-13 identifier",
+            "example" : "978-0134685991"
+          },
+          "title" : {
+            "maxLength" : 150,
+            "minLength" : 2,
+            "type" : "string",
+            "description" : "Book title",
+            "example" : "Effective Java (3rd Edition)"
+          },
+          "author" : {
+            "type" : "string",
+            "description" : "Primary author",
+            "example" : "Joshua Bloch"
+          },
+          "price" : {
+            "type" : "number",
+            "description" : "Retail list price in USD",
+            "example" : 54.99
+          },
+          "publicationYear" : {
+            "maximum" : 2100,
+            "minimum" : 1450,
+            "type" : "integer",
+            "description" : "Year published",
+            "format" : "int32",
+            "example" : 2018
+          }
+        },
+        "description" : "Request payload to register a new book in the catalog"
+      },
+      "ProblemDetail" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "instance" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "properties" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "object"
+            }
+          }
+        }
+      },
+      "BookResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "description" : "Surrogate book ID",
+            "format" : "int64",
+            "example" : 1
+          },
+          "isbn" : {
+            "type" : "string",
+            "example" : "978-0134685991"
+          },
+          "title" : {
+            "type" : "string",
+            "example" : "Effective Java (3rd Edition)"
+          },
+          "author" : {
+            "type" : "string",
+            "example" : "Joshua Bloch"
+          },
+          "price" : {
+            "type" : "number",
+            "example" : 54.99
+          },
+          "publicationYear" : {
+            "type" : "integer",
+            "format" : "int32",
+            "example" : 2018
+          }
+        },
+        "description" : "Book representation returned by the API"
+      }
+    }
+  }
+}
