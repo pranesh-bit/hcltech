@@ -1,0 +1,9 @@
+server:
+  port: 8090
+
+app:
+  security:
+    jwt:
+      # Test-only HS256 signing key (>= 32 bytes); override via env var in real deployments
+      secret: ${JWT_SECRET:Assignment7DemoJwtSigningKeyMustBeAtLeast32BytesLong2026!}
+      expiration-ms: 900000
