@@ -1,0 +1,2080 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "Insurance Policy & Claims Management API (JFS-22)",
+    "description" : "Modules 1-6 Enterprise Java & Spring Boot REST API for products, quotes, policies, installments, claims workflow, settlements, and analytics.",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "http://localhost",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "name" : "Products",
+    "description" : "Insurance product catalog management"
+  }, {
+    "name" : "Quotes & Policies",
+    "description" : "Quote generation, acceptance, policy issuance, and cancellation"
+  }, {
+    "name" : "Customers",
+    "description" : "Customer registration, profile management, and portfolio lookup"
+  }, {
+    "name" : "Claims",
+    "description" : "Claim submission, review, approval, and rejection workflow"
+  }, {
+    "name" : "Settlements",
+    "description" : "Settlement payout recording for approved claims"
+  }, {
+    "name" : "Reports",
+    "description" : "FR8 â Financial & Claims Ratio Analytics"
+  } ],
+  "paths" : {
+    "/api/v1/quotes/{quoteIdOrCode}/accept" : {
+      "post" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Accept a generated, non-expired quote before policy issuance",
+        "operationId" : "acceptQuote",
+        "parameters" : [ {
+          "name" : "quoteIdOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QuoteResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Accept a generated, non-expired quote before policy issuance",
+        "operationId" : "acceptQuote_1",
+        "parameters" : [ {
+          "name" : "quoteIdOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QuoteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims/{claimIdOrNumber}/reject" : {
+      "post" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Reject a SUBMITTED or UNDER_REVIEW claim with a mandatory reason",
+        "operationId" : "rejectClaim",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RejectClaimRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Reject a SUBMITTED or UNDER_REVIEW claim with a mandatory reason",
+        "operationId" : "rejectClaim_1",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RejectClaimRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims/{claimIdOrNumber}/approve" : {
+      "post" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Approve an UNDER_REVIEW claim and deduct remaining policy coverage",
+        "operationId" : "approveClaim",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ApproveClaimRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Approve an UNDER_REVIEW claim and deduct remaining policy coverage",
+        "operationId" : "approveClaim_1",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ApproveClaimRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{idOrCode}" : {
+      "get" : {
+        "tags" : [ "Products" ],
+        "summary" : "Get product details by numeric ID or product code",
+        "operationId" : "getProduct",
+        "parameters" : [ {
+          "name" : "idOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product found",
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Product not found",
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Products" ],
+        "summary" : "Update an existing insurance product by ID or code",
+        "operationId" : "replaceProduct",
+        "parameters" : [ {
+          "name" : "idOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateProductRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Products" ],
+        "summary" : "Soft-deactivate a product instead of deleting referenced records",
+        "operationId" : "deactivateProduct",
+        "parameters" : [ {
+          "name" : "idOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Product deactivated"
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Products" ],
+        "summary" : "Partially update product attributes without mutating historical policies",
+        "operationId" : "patchProduct",
+        "parameters" : [ {
+          "name" : "idOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PatchProductRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{customerId}" : {
+      "get" : {
+        "tags" : [ "Customers" ],
+        "summary" : "Get customer details by ID",
+        "operationId" : "getCustomer",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Customer not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          },
+          "200" : {
+            "description" : "Customer found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Customers" ],
+        "summary" : "Update an existing customer",
+        "operationId" : "updateCustomer",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateCustomerRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Customers" ],
+        "summary" : "Delete a customer without existing quotes or policies",
+        "operationId" : "deleteCustomer",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "422" : {
+            "description" : "Customer has dependent quotes or policies"
+          },
+          "204" : {
+            "description" : "Customer deleted"
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/{claimIdOrNumber}" : {
+      "post" : {
+        "tags" : [ "Settlements" ],
+        "summary" : "Settle an APPROVED claim and mark the claim as SETTLED",
+        "operationId" : "settleClaim",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "Settlement recorded",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Claim not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "Claim already settled",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          },
+          "422" : {
+            "description" : "Claim is not in APPROVED status",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quotes" : {
+      "get" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "List all generated quotes",
+        "operationId" : "listQuotes",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/QuoteResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Generate an insurance quote with proportional premium calculation and 30-day validity",
+        "operationId" : "generateQuote",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateQuoteRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Quote generated",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QuoteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products" : {
+      "get" : {
+        "tags" : [ "Products" ],
+        "summary" : "List active insurance products with pagination and optional category filter",
+        "operationId" : "listProducts",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "HEALTH", "MOTOR", "LIFE" ]
+          }
+        }, {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageProductResponse"
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageProductResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Products" ],
+        "summary" : "Create a new insurance product",
+        "operationId" : "createProduct",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateProductRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "400" : {
+            "description" : "Validation error",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          },
+          "201" : {
+            "description" : "Product created with Location header",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "Duplicate product code",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/policies" : {
+      "get" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "List all policies with pagination",
+        "operationId" : "listPolicies",
+        "parameters" : [ {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PagePolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Issue a 1-year active policy from an accepted quote (simulated payment)",
+        "operationId" : "issuePolicy",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IssuePolicyRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "409" : {
+            "description" : "Policy already issued for quote",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          },
+          "201" : {
+            "description" : "Policy issued",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/policies/issue/{quoteIdOrCode}" : {
+      "post" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Issue a 1-year active policy directly using an accepted quote ID or code",
+        "operationId" : "issuePolicyFromQuote",
+        "parameters" : [ {
+          "name" : "quoteIdOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "startDate",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "409" : {
+            "description" : "Policy already issued for quote",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          },
+          "201" : {
+            "description" : "Policy issued",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers" : {
+      "get" : {
+        "tags" : [ "Customers" ],
+        "summary" : "List registered customers",
+        "operationId" : "listCustomers",
+        "parameters" : [ {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageCustomerResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Customers" ],
+        "summary" : "Register a new customer",
+        "operationId" : "registerCustomer",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateCustomerRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "409" : {
+            "description" : "Email already registered",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          },
+          "201" : {
+            "description" : "Customer registered",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims" : {
+      "get" : {
+        "tags" : [ "Claims" ],
+        "summary" : "List claims with pagination and optional ClaimStatus filter",
+        "operationId" : "listClaims",
+        "parameters" : [ {
+          "name" : "status",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "SUBMITTED", "UNDER_REVIEW", "APPROVED", "REJECTED", "SETTLED" ]
+          }
+        }, {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Submit an insurance claim against an active policy",
+        "operationId" : "submitClaim",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SubmitClaimRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Claim submitted",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          },
+          "422" : {
+            "description" : "Coverage limit, policy status, or incident date validation failed",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims/{claimIdOrNumber}/settle" : {
+      "post" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Settle an APPROVED claim (also available via POST /api/v1/settlements/{claimIdOrNumber})",
+        "operationId" : "settleClaim_1",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Settlement executed",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "Claim already settled",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/policies/{policyIdOrNumber}/cancel" : {
+      "patch" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Cancel an active policy",
+        "operationId" : "cancelPolicy",
+        "parameters" : [ {
+          "name" : "policyIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims/{claimIdOrNumber}/review" : {
+      "patch" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Move a SUBMITTED claim to UNDER_REVIEW",
+        "operationId" : "reviewClaim",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settlements" : {
+      "get" : {
+        "tags" : [ "Settlements" ],
+        "summary" : "List all recorded claim settlements",
+        "operationId" : "listSettlements",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SettlementResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/{settlementId}" : {
+      "get" : {
+        "tags" : [ "Settlements" ],
+        "summary" : "Get settlement details by settlement ID",
+        "operationId" : "getSettlement",
+        "parameters" : [ {
+          "name" : "settlementId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/claim/{claimIdOrNumber}" : {
+      "get" : {
+        "tags" : [ "Settlements" ],
+        "summary" : "Get settlement details by claim ID or claim number",
+        "operationId" : "getSettlementByClaim",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettlementResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/claims-ratio" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Get Paid-Claims-to-Collected-Premiums ratio grouped by product category",
+        "operationId" : "getClaimsRatioByCategory",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CategoryClaimsRatioResponse"
+                  }
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CategoryClaimsRatioResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quotes/{quoteIdOrCode}" : {
+      "get" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Get quote details by ID or quote code",
+        "operationId" : "getQuote",
+        "parameters" : [ {
+          "name" : "quoteIdOrCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QuoteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quotes/customer/{customerId}" : {
+      "get" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Get all quotes for a customer",
+        "operationId" : "listQuotesByCustomer",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/QuoteResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/type/{type}" : {
+      "get" : {
+        "tags" : [ "Products" ],
+        "summary" : "List active insurance products filtered by ProductType (HEALTH, MOTOR, LIFE)",
+        "operationId" : "listProductsByType",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "HEALTH", "MOTOR", "LIFE" ]
+          }
+        }, {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageProductResponse"
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageProductResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/policies/{policyIdOrNumber}" : {
+      "get" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "Retrieve policy snapshot and remaining coverage by ID or policy number",
+        "operationId" : "getPolicy",
+        "parameters" : [ {
+          "name" : "policyIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/policies/customer/{customerId}" : {
+      "get" : {
+        "tags" : [ "Quotes & Policies" ],
+        "summary" : "List paginated policies belonging to a customer",
+        "operationId" : "listPoliciesByCustomer",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PagePolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{customerId}/quotes" : {
+      "get" : {
+        "tags" : [ "Customers" ],
+        "summary" : "List quotes generated for a customer",
+        "operationId" : "listCustomerQuotes",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/QuoteResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{customerId}/policies" : {
+      "get" : {
+        "tags" : [ "Customers" ],
+        "summary" : "List paginated policies belonging to a customer",
+        "operationId" : "listCustomerPolicies",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PagePolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims/{claimIdOrNumber}" : {
+      "get" : {
+        "tags" : [ "Claims" ],
+        "summary" : "Get claim details and status by ID or claim number",
+        "operationId" : "getClaim",
+        "parameters" : [ {
+          "name" : "claimIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/claims/policy/{policyIdOrNumber}" : {
+      "get" : {
+        "tags" : [ "Claims" ],
+        "summary" : "List claims submitted against a specific policy ID or policy number",
+        "operationId" : "listClaimsByPolicy",
+        "parameters" : [ {
+          "name" : "policyIdOrNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageClaimResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "QuoteResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "quoteCode" : {
+            "type" : "string"
+          },
+          "customerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "customerName" : {
+            "type" : "string"
+          },
+          "productCode" : {
+            "type" : "string"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "requestedSumInsured" : {
+            "type" : "number"
+          },
+          "quotedPremium" : {
+            "type" : "number"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "GENERATED", "ACCEPTED", "REJECTED", "EXPIRED" ]
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "validUntil" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RejectClaimRequest" : {
+        "required" : [ "reason" ],
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "Excluded under policy waiting period"
+          }
+        },
+        "description" : "Request payload to reject a SUBMITTED or UNDER_REVIEW claim"
+      },
+      "ClaimResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "claimNumber" : {
+            "type" : "string"
+          },
+          "policyNumber" : {
+            "type" : "string"
+          },
+          "productCategory" : {
+            "type" : "string"
+          },
+          "claimAmount" : {
+            "type" : "number"
+          },
+          "approvedAmount" : {
+            "type" : "number"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "incidentDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "priority" : {
+            "type" : "string",
+            "enum" : [ "URGENT", "HIGH", "NORMAL", "LOW" ]
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "SUBMITTED", "UNDER_REVIEW", "APPROVED", "REJECTED", "SETTLED" ]
+          },
+          "decisionReason" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ApproveClaimRequest" : {
+        "required" : [ "approvedAmount", "reason" ],
+        "type" : "object",
+        "properties" : {
+          "approvedAmount" : {
+            "type" : "number",
+            "example" : 40000.0
+          },
+          "reason" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "Approved after standard deductible"
+          }
+        },
+        "description" : "Request payload to approve an UNDER_REVIEW claim"
+      },
+      "CreateProductRequest" : {
+        "required" : [ "basePremium", "coverageLimit", "productCode", "productName", "productType" ],
+        "type" : "object",
+        "properties" : {
+          "productCode" : {
+            "maxLength" : 30,
+            "minLength" : 4,
+            "type" : "string",
+            "example" : "HLT-GOLD-10L"
+          },
+          "productName" : {
+            "maxLength" : 150,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "Health Shield Gold"
+          },
+          "productType" : {
+            "type" : "string",
+            "example" : "HEALTH",
+            "enum" : [ "HEALTH", "MOTOR", "LIFE" ]
+          },
+          "description" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "Comprehensive family hospitalization coverage"
+          },
+          "coverageLimit" : {
+            "type" : "number",
+            "example" : 1000000.0
+          },
+          "basePremium" : {
+            "type" : "number",
+            "example" : 18000.0
+          }
+        },
+        "description" : "Request payload to create or replace an insurance product"
+      },
+      "ProductResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "productCode" : {
+            "type" : "string"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "productType" : {
+            "type" : "string",
+            "enum" : [ "HEALTH", "MOTOR", "LIFE" ]
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "coverageLimit" : {
+            "type" : "number"
+          },
+          "basePremium" : {
+            "type" : "number"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "CreateCustomerRequest" : {
+        "required" : [ "email", "fullName", "phone" ],
+        "type" : "object",
+        "properties" : {
+          "fullName" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "Aarav Sharma"
+          },
+          "email" : {
+            "type" : "string",
+            "example" : "aarav.sharma@example.com"
+          },
+          "phone" : {
+            "pattern" : "^[0-9]{10,15}$",
+            "type" : "string",
+            "example" : "9876543210"
+          },
+          "address" : {
+            "maxLength" : 250,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "42 MG Road, Bengaluru"
+          }
+        },
+        "description" : "Request payload to register or update a customer"
+      },
+      "CustomerResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "address" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "SettlementResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "claimNumber" : {
+            "type" : "string"
+          },
+          "amountPaid" : {
+            "type" : "number"
+          },
+          "paymentReference" : {
+            "type" : "string"
+          },
+          "paymentDate" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "COMPLETED", "SUCCESS", "FAILED" ]
+          }
+        }
+      },
+      "CreateQuoteRequest" : {
+        "required" : [ "customerId", "productCode", "requestedSumInsured" ],
+        "type" : "object",
+        "properties" : {
+          "customerId" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : 1
+          },
+          "productCode" : {
+            "type" : "string",
+            "example" : "HLT-STD-500"
+          },
+          "requestedSumInsured" : {
+            "type" : "number",
+            "example" : 250000.0
+          }
+        },
+        "description" : "Request payload to calculate and generate an insurance quote"
+      },
+      "IssuePolicyRequest" : {
+        "required" : [ "quoteCode" ],
+        "type" : "object",
+        "properties" : {
+          "quoteCode" : {
+            "type" : "string"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "PolicyResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "policyNumber" : {
+            "type" : "string"
+          },
+          "quoteCode" : {
+            "type" : "string"
+          },
+          "customerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "customerName" : {
+            "type" : "string"
+          },
+          "productCode" : {
+            "type" : "string"
+          },
+          "productType" : {
+            "type" : "string",
+            "enum" : [ "HEALTH", "MOTOR", "LIFE" ]
+          },
+          "sumInsured" : {
+            "type" : "number"
+          },
+          "remainingCoverage" : {
+            "type" : "number"
+          },
+          "premiumAmount" : {
+            "type" : "number"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "EXPIRED", "CANCELLED" ]
+          }
+        }
+      },
+      "SubmitClaimRequest" : {
+        "required" : [ "claimAmount", "description", "incidentDate", "policyNumber" ],
+        "type" : "object",
+        "properties" : {
+          "policyNumber" : {
+            "type" : "string",
+            "example" : "POL-HLT-1001"
+          },
+          "claimAmount" : {
+            "type" : "number",
+            "example" : 50000.0
+          },
+          "description" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string",
+            "example" : "Emergency hospitalization expenses"
+          },
+          "incidentDate" : {
+            "type" : "string",
+            "format" : "date",
+            "example" : "2026-12-16"
+          },
+          "priority" : {
+            "type" : "string",
+            "example" : "NORMAL",
+            "enum" : [ "URGENT", "HIGH", "NORMAL", "LOW" ]
+          }
+        },
+        "description" : "Request payload to submit an insurance claim against an active policy"
+      },
+      "PatchProductRequest" : {
+        "type" : "object",
+        "properties" : {
+          "productName" : {
+            "maxLength" : 150,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "description" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "coverageLimit" : {
+            "type" : "number"
+          },
+          "basePremium" : {
+            "type" : "number"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "CategoryClaimsRatioResponse" : {
+        "type" : "object",
+        "properties" : {
+          "productType" : {
+            "type" : "string"
+          },
+          "policyCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPremiums" : {
+            "type" : "number"
+          },
+          "totalSettledClaims" : {
+            "type" : "number"
+          },
+          "claimsRatioPercent" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }
+      },
+      "Pageable" : {
+        "type" : "object",
+        "properties" : {
+          "page" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "PageProductResponse" : {
+        "type" : "object",
+        "properties" : {
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProductResponse"
+            }
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SortObject"
+            }
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "empty" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PageableObject" : {
+        "type" : "object",
+        "properties" : {
+          "offset" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "unpaged" : {
+            "type" : "boolean"
+          },
+          "pageNumber" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SortObject"
+            }
+          },
+          "paged" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SortObject" : {
+        "type" : "object",
+        "properties" : {
+          "direction" : {
+            "type" : "string"
+          },
+          "nullHandling" : {
+            "type" : "string"
+          },
+          "ascending" : {
+            "type" : "boolean"
+          },
+          "property" : {
+            "type" : "string"
+          },
+          "ignoreCase" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PagePolicyResponse" : {
+        "type" : "object",
+        "properties" : {
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PolicyResponse"
+            }
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SortObject"
+            }
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "empty" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PageCustomerResponse" : {
+        "type" : "object",
+        "properties" : {
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CustomerResponse"
+            }
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SortObject"
+            }
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "empty" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PageClaimResponse" : {
+        "type" : "object",
+        "properties" : {
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ClaimResponse"
+            }
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SortObject"
+            }
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "empty" : {
+            "type" : "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -15,6 +15,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 
 import static org.hamcrest.Matchers.*;
@@ -342,5 +344,12 @@ class InsuranceRestApiIntegrationTest {
         assertTrue(openApi.get("paths").has("/api/v1/products"));
         assertTrue(openApi.get("paths").has("/api/v1/claims"));
         assertTrue(openApi.get("paths").has("/api/v1/settlements/{claimIdOrNumber}"));
+        assertEquals(
+                "Aarav Sharma",
+                openApi.at("/components/schemas/CreateCustomerRequest/properties/fullName/example").asText());
+
+        Files.writeString(
+                Path.of("docs/openapi.json"),
+                objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(openApi));
     }
 }
