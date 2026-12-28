@@ -1,0 +1,116 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< com.hcl:assignment8-testing-code-quality >--------------
+[INFO] Building Assignment 8 - Backend Testing and Code Quality 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ assignment8-testing-code-quality ---
+[INFO] Deleting C:\Users\pranesh\OneDrive\Documents\HCL\assignment\Assignment-8\target
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (default) @ assignment8-testing-code-quality ---
+[INFO] argLine set to -javaagent:C:\\Users\\pranesh\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\pranesh\\OneDrive\\Documents\\HCL\\assignment\\Assignment-8\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ assignment8-testing-code-quality ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ assignment8-testing-code-quality ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ assignment8-testing-code-quality ---
+[INFO] skip non existing resourceDirectory C:\Users\pranesh\OneDrive\Documents\HCL\assignment\Assignment-8\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ assignment8-testing-code-quality ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ assignment8-testing-code-quality ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hcl.assignment8.GradeCalculatorUnitTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.509 s -- in com.hcl.assignment8.GradeCalculatorUnitTest
+[INFO] Running com.hcl.assignment8.StudentApiIntegrationTest
+08:52:31.930 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hcl.assignment8.StudentApiIntegrationTest]: StudentApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:52:32.431 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hcl.assignment8.Assignment8Application for test class com.hcl.assignment8.StudentApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-28T08:52:33.564+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.StudentApiIntegrationTest          : Starting StudentApiIntegrationTest using Java 21.0.6 with PID 8496 (started by pranesh in C:\Users\pranesh\OneDrive\Documents\HCL\assignment\Assignment-8)
+2026-12-28T08:52:33.567+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.StudentApiIntegrationTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T08:52:35.538+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T08:52:35.639+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 1 JPA repository interface.
+2026-12-28T08:52:36.651+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28T08:52:36.792+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-28T08:52:36.878+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-28T08:52:37.652+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T08:52:37.723+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28T08:52:38.271+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:assignment8db user=SA
+2026-12-28T08:52:38.277+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28T08:52:40.107+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T08:52:40.180+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T08:52:41.028+05:30  WARN 8496 --- [assignment8-testing-code-quality] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-28T08:52:41.790+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-28T08:52:41.791+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-28T08:52:41.794+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-28T08:52:41.817+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.StudentApiIntegrationTest          : Started StudentApiIntegrationTest in 8.989 seconds (process running for 13.662)
+mvn.cmd : WARNING: A Java agent has been loaded dynamically 
+(C:\Users\pranesh\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+At line:1 char:346
++ ... in\mvn.cmd"; & $mvn clean test pmd:pmd spotbugs:spotbugs 2>&1 | Out-F ...
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A Java...nt-1.14.19.jar):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap 
+classpath has been appended
+2026-12-28T08:52:43.382+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Registered student roll=EC-101 with grade=PASS
+2026-12-28T08:52:43.458+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Registered student roll=CS-2026-01 with grade=DISTINCTION
+2026-12-28T08:52:43.520+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Updated marks for studentId=2 to marks=49 grade=FAIL
+2026-12-28T08:52:44.156+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Deleted studentId=2
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.44 s -- in com.hcl.assignment8.StudentApiIntegrationTest
+[INFO] Running com.hcl.assignment8.StudentRecordServiceMockitoTest
+2026-12-28T08:52:45.181+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Updated marks for studentId=7 to marks=50 grade=PASS
+2026-12-28T08:52:45.207+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Deleted studentId=5
+2026-12-28T08:52:45.218+05:30  INFO 8496 --- [assignment8-testing-code-quality] [           main] c.h.a.service.StudentRecordService       : Registered student roll=CS101 with grade=DISTINCTION
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.041 s -- in com.hcl.assignment8.StudentRecordServiceMockitoTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.13:report (report) @ assignment8-testing-code-quality ---
+[INFO] Loading execution data file C:\Users\pranesh\OneDrive\Documents\HCL\assignment\Assignment-8\target\jacoco.exec
+[INFO] Analyzed bundle 'Assignment 8 - Backend Testing and Code Quality' with 11 classes
+[INFO] 
+[INFO] --- pmd:3.25.0:pmd (default-cli) @ assignment8-testing-code-quality ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] --- spotbugs:4.8.6.5:spotbugs (default-cli) @ assignment8-testing-code-quality ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  42.679 s
+[INFO] Finished at: 2026-12-28T08:53:03+05:30
+[INFO] ------------------------------------------------------------------------
