@@ -1,26 +1,25 @@
 # Insurance Policy & Claims Management System – Backend MVP
 
-A beginner-friendly **Modular Monolith** Spring Boot backend implementing the six core modules of an Insurance Policy & Claims Management System:
+A beginner-friendly **Modular Monolith** Spring Boot backend implementing **Modules 1–8** across the six core modules of an Insurance Policy & Claims Management System, secured with **Spring Security + Stateless JWT** and verified with **JUnit 5, Mockito, MockMvc, Testcontainers, and JaCoCo**:
 
-1. **Customer Management**
-2. **Insurance Product Management**
-3. **Quote Management**
-4. **Policy Management**
-5. **Claims Management**
-6. **Settlement Management**
+1. **Authentication & RBAC** (`ADMIN`, `CLAIMS_OFFICER`, `POLICYHOLDER`)
+2. **Customer Management**
+3. **Insurance Product Management**
+4. **Quote Management**
+5. **Policy Management**
+6. **Claims Management**
+7. **Settlement Management**
 
 ---
 
 ## Technology Stack
 
 - **Java:** 21
-- **Framework:** Spring Boot 3.3.4
-- **Build Tool:** Apache Maven
-- **ORM / Persistence:** Spring Data JPA / Hibernate
+- **Framework:** Spring Boot 3.3.4 (`web`, `data-jpa`, `validation`, `security`)
+- **Security:** Spring Security 6, BCrypt password hashing, HMAC-SHA256 JWT (`jjwt` 0.12.6), JPA-persisted refresh token rotation
+- **Build & Quality:** Apache Maven, JUnit 5, Mockito, MockMvc, Testcontainers (MySQL), JaCoCo, SonarQube (`sonar-project.properties`)
 - **Database:** MySQL (`insurance_management`) for local development, H2 (`test` profile) for automated tests
-- **API Documentation:** Springdoc OpenAPI / Swagger UI (`springdoc-openapi-starter-webmvc-ui` 2.6.0)
-- **Validation:** Jakarta Bean Validation + custom `@ValidPolicyNumber`
-- **Testing:** JUnit 5, Spring Boot Test (`MockMvc`)
+- **API Documentation:** Springdoc OpenAPI / Swagger UI (`springdoc-openapi-starter-webmvc-ui` 2.6.0) with `BearerAuth` JWT support
 
 ---
 
@@ -114,6 +113,12 @@ mvn spring-boot:run
 
 ## Main API Endpoints
 
+- **Authentication & JWT (Public):**
+  - `POST /api/v1/auth/register`
+  - `POST /api/v1/auth/login` (Test accounts seeded at startup: `admin`/`admin123`, `officer`/`officer123`, `customer`/`customer123`)
+  - `POST /api/v1/auth/refresh` (rotates refresh token)
+  - `POST /api/v1/auth/logout` (revokes refresh token)
+  - `GET /api/v1/auth/me` (requires Bearer JWT)
 - **Customers:**
   - `POST /api/v1/customers`
   - `GET /api/v1/customers`
@@ -160,8 +165,9 @@ mvn spring-boot:run
 ## Step-by-Step Swagger UI Test Flow
 
 1. Open `http://localhost:8080/swagger-ui/index.html`.
-2. **View starter products:** `GET /api/v1/products` (seeded automatically with `HLT-STD-500`, `MTR-COMP-10L`, `LIF-TERM-50L`).
-3. **Register a customer:** `POST /api/v1/customers`:
+2. **Authenticate:** Call `POST /api/v1/auth/login` with `{"username": "admin", "password": "admin123"}`, copy `accessToken`, click **Authorize** at the top-right of Swagger UI, and paste the token.
+3. **View starter products:** `GET /api/v1/products` (seeded automatically with `HLT-STD-500`, `MTR-COMP-10L`, `LIF-TERM-50L`).
+4. **Register a customer:** `POST /api/v1/customers`:
    ```json
    {
      "fullName": "Aarav Sharma",

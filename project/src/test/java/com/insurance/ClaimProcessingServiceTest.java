@@ -7,6 +7,9 @@ import com.insurance.repository.Repository;
 import com.insurance.service.ClaimProcessingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -122,5 +125,63 @@ class ClaimProcessingServiceTest {
 
         assertThrows(InvalidClaimStatusTransitionException.class,
                 () -> claimService.settleClaim("SET-999", officer, claim.getClaimNumber(), 25_000.0));
+    }
+
+    @Test
+    void multiplePartialClaimsDeductRemainingCoverageSequentially() throws CoverageLimitExceededException {
+        InsuranceClaim first = claimService.submitClaim(activePolicy.getPolicyNumber(), 100_000.0,
+                "First hospitalization", LocalDate.of(2026, 6, 1), ClaimPriority.HIGH);
+        claimService.verifyAndAssessClaim(officer, first.getClaimNumber(), 100_000.0, 0.0, "Verified");
+        claimService.approveClaim(officer, first.getClaimNumber(), 100_000.0, "Approved first");
+        assertEquals(200_000.0, activePolicy.getRemainingCoverage(), 0.01);
+
+        InsuranceClaim second = claimService.submitClaim(activePolicy.getPolicyNumber(), 150_000.0,
+                "Follow-up surgery", LocalDate.of(2026, 7, 1), ClaimPriority.NORMAL);
+        claimService.verifyAndAssessClaim(officer, second.getClaimNumber(), 150_000.0, 0.0, "Verified");
+        claimService.approveClaim(officer, second.getClaimNumber(), 150_000.0, "Approved second");
+        assertEquals(50_000.0, activePolicy.getRemainingCoverage(), 0.01);
+    }
+
+    @Test
+    void negativeSubmissionAmountMissingPolicyAndNonOfficerActionsFail() {
+        assertThrows(PolicyNotFoundException.class, () ->
+                claimService.submitClaim("POL-MISSING", 20_000.0, "Missing policy",
+                        LocalDate.of(2026, 3, 1), ClaimPriority.NORMAL));
+
+        assertThrows(IllegalArgumentException.class, () ->
+                claimService.submitClaim(activePolicy.getPolicyNumber(), 0.0, "Zero amount",
+                        LocalDate.of(2026, 3, 1), ClaimPriority.LOW));
+
+        assertThrows(UnauthorizedOfficerActionException.class, () ->
+                claimService.approveClaim(policyholder, "CLM-ANY", 10_000.0, "Unauthorized approve"));
+    }
+
+    @ParameterizedTest(name = "Success date within 2026-01-01..2026-12-31 -> {0}")
+    @ValueSource(strings = {"2026-01-01", "2026-06-15", "2026-12-31"})
+    void claimWithinPolicyDateBoundariesSucceeds(String incidentDateText) throws CoverageLimitExceededException {
+        LocalDate incidentDate = LocalDate.parse(incidentDateText);
+        InsuranceClaim claim = claimService.submitClaim(
+                activePolicy.getPolicyNumber(),
+                15_000.0,
+                "Boundary date valid incident",
+                incidentDate,
+                ClaimPriority.NORMAL);
+
+        assertEquals(ClaimStatus.SUBMITTED, claim.getStatus());
+        assertEquals(incidentDate, claim.getIncidentDate());
+    }
+
+    @ParameterizedTest(name = "Failure date outside 2026-01-01..2026-12-31 -> {0}")
+    @NullSource
+    @ValueSource(strings = {"2025-12-31", "2025-01-01", "2027-01-01", "2028-05-10"})
+    void claimOutsidePolicyDateBoundariesOrNullThrowsDateException(String incidentDateText) {
+        LocalDate incidentDate = incidentDateText == null ? null : LocalDate.parse(incidentDateText);
+        assertThrows(InvalidClaimStatusTransitionException.class, () ->
+                claimService.submitClaim(
+                        activePolicy.getPolicyNumber(),
+                        15_000.0,
+                        "Invalid incident date",
+                        incidentDate,
+                        ClaimPriority.NORMAL));
     }
 }

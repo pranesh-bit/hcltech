@@ -135,4 +135,31 @@ class FilterAnalyticsAndModernJavaTest {
         assertTrue(email.contains("Subject: Insurance Claim Update"));
         assertTrue(email.contains("24h Cashless Pre-Auth"));
     }
+
+    @Test
+    void motorFilterPositiveAndSealedRejectedValidationNegative() {
+        ProductCatalogFilterService filterService = new ProductCatalogFilterService();
+        List<InsuranceProduct> catalog = ProductCatalogFilterService.DEFAULT_CATALOG_SUPPLIER.get();
+
+        // Positive: filter active MOTOR plans
+        List<InsuranceProduct> motorPlans = filterService.filter(
+                catalog,
+                ProductCatalogFilterService.category("MOTOR").and(ProductCatalogFilterService.activeOnly())
+        );
+        assertFalse(motorPlans.isEmpty());
+        assertTrue(motorPlans.stream().allMatch(p -> p.getProductCode().startsWith("PRD-MOT-")));
+
+        // Positive: non-approved sealed states cannot proceed to settlement
+        ClaimWorkflowState rejected = new ClaimWorkflowState.Rejected("CLM-2001", "  Waiting period  ");
+        assertFalse(InsuranceModernApiService.canProceedToSettlement(rejected));
+
+        // Negative: blank rejection reason is rejected by compact constructor
+        assertThrows(IllegalArgumentException.class,
+                () -> new ClaimWorkflowState.Rejected("CLM-2002", "   "));
+
+        // Negative lookup: Optional is empty for absent policy number
+        Repository<Policy> emptyRepo = new InMemoryRepository<>();
+        PolicyTermCalculatorService termService = new PolicyTermCalculatorService();
+        assertTrue(termService.findPolicyByNumber(emptyRepo, "POL-ABSENT").isEmpty());
+    }
 }

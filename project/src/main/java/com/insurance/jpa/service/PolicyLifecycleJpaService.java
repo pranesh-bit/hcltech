@@ -18,6 +18,8 @@ import com.insurance.jpa.repository.PolicyJpaRepository;
 import com.insurance.jpa.repository.QuoteJpaRepository;
 import com.insurance.model.PolicyStatus;
 import com.insurance.model.QuoteStatus;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -36,6 +38,7 @@ import java.util.List;
 @Service
 public class PolicyLifecycleJpaService {
 
+    private static final Logger log = LoggerFactory.getLogger(PolicyLifecycleJpaService.class);
     private static final int DEFAULT_POLICY_TERM_YEARS = 1;
 
     private final CustomerJpaRepository customerRepository;
@@ -227,7 +230,10 @@ public class PolicyLifecycleJpaService {
                 startDate,
                 endDate
         );
-        return toPolicyResponse(policyRepository.save(policy));
+        PolicyEntity saved = policyRepository.save(policy);
+        log.info("Issued policy={} from quote={} sumInsured={}",
+                saved.getPolicyNumber(), quote.getQuoteCode(), saved.getSumInsured());
+        return toPolicyResponse(saved);
     }
 
     @Transactional(readOnly = true)

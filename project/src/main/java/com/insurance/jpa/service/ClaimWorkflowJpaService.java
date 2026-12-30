@@ -13,6 +13,8 @@ import com.insurance.jpa.repository.SettlementJpaRepository;
 import com.insurance.model.ClaimPriority;
 import com.insurance.model.ClaimStatus;
 import com.insurance.model.PolicyStatus;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -33,6 +35,7 @@ import java.util.stream.Collectors;
 @Service
 public class ClaimWorkflowJpaService {
 
+    private static final Logger log = LoggerFactory.getLogger(ClaimWorkflowJpaService.class);
     private static final List<ClaimStatus> APPROVED_OR_SETTLED =
             List.of(ClaimStatus.APPROVED, ClaimStatus.SETTLED);
 
@@ -168,6 +171,8 @@ public class ClaimWorkflowJpaService {
         claim.setApprovedAmount(request.approvedAmount());
         claim.setDecisionReason(request.reason().strip());
         claim.setStatus(ClaimStatus.APPROVED);
+        log.info("Approved claim={} for policy={} amount={}",
+                claim.getClaimNumber(), policy.getPolicyNumber(), request.approvedAmount());
         return toClaimResponse(claim);
     }
 
@@ -209,6 +214,8 @@ public class ClaimWorkflowJpaService {
         SettlementEntity saved = settlementRepository.save(
                 new SettlementEntity(claim, claim.getApprovedAmount(), paymentReference));
         claim.setStatus(ClaimStatus.SETTLED);
+        log.info("Settled claim={} ref={} amount={}",
+                claim.getClaimNumber(), saved.getPaymentReference(), saved.getAmountPaid());
         return toSettlementResponse(saved);
     }
 

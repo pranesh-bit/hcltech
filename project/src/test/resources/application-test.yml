@@ -9,3 +9,10 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: false
+
+app:
+  security:
+    jwt:
+      secret: TestOnlyJwtSigningSecretKeyMustBeAtLeast32BytesLong2026!
+      expiration-ms: 900000
+      refresh-expiration-ms: 604800000
