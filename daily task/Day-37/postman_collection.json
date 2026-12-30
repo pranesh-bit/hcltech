@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Day 37 - Books API Security (RBAC)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Public Health (200)",
+      "request": { "method": "GET", "url": "http://localhost:8037/api/v1/public/health" }
+    },
+    {
+      "name": "2. Unauthenticated Books (401 JSON)",
+      "request": { "method": "GET", "url": "http://localhost:8037/api/v1/books" }
+    },
+    {
+      "name": "3. USER Read Books (200)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "reader" }, { "key": "password", "value": "reader123" }] },
+        "url": "http://localhost:8037/api/v1/books"
+      }
+    },
+    {
+      "name": "4. USER Create Book Denied (403 JSON)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "reader" }, { "key": "password", "value": "reader123" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"DDD\",\"author\":\"Eric Evans\"}" },
+        "url": "http://localhost:8037/api/v1/books"
+      }
+    },
+    {
+      "name": "5. ADMIN Create Book Allowed (201)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "librarian" }, { "key": "password", "value": "admin123" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"DDD\",\"author\":\"Eric Evans\"}" },
+        "url": "http://localhost:8037/api/v1/books"
+      }
+    }
+  ]
+}

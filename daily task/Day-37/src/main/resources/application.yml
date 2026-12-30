@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: day37-security-books-api
+  datasource:
+    url: jdbc:h2:mem:day37db;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+server:
+  port: 8037
