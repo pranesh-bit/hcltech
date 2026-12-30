@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Day 38 - JWT Authentication & IDOR Check",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login Alice (200 - 5 min JWT)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"alice\",\"password\":\"alice123\"}" },
+        "url": "http://localhost:8038/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "2. Own Order Allowed (200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "http://localhost:8038/api/v1/orders/101"
+      }
+    },
+    {
+      "name": "3. Other User Order Blocked - IDOR (403)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "http://localhost:8038/api/v1/orders/102"
+      }
+    },
+    {
+      "name": "4. Refresh Token Rotation (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{refreshToken}}\"}" },
+        "url": "http://localhost:8038/api/v1/auth/refresh"
+      }
+    },
+    {
+      "name": "5. Logout Revocation (204)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{refreshToken}}\"}" },
+        "url": "http://localhost:8038/api/v1/auth/logout"
+      }
+    }
+  ]
+}
